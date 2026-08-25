@@ -5884,7 +5884,7 @@
       <span class="persona-toggle-seg" role="group" aria-label="פרסונה">
         <button type="button" class="persona-toggle-btn" id="personaBankerBtn" aria-pressed="true" onclick="setPersona('banker')">בנקאי</button>
         <button type="button" class="persona-toggle-btn" id="personaHqBtn" aria-pressed="false" onclick="setPersona('hq')">מטה</button>
-        <button type="button" class="persona-toggle-btn" id="personaAdminBtn" aria-pressed="false" onclick="setPersona('admin')">אדמין</button>
+        <button type="button" class="persona-toggle-btn" id="personaAdminBtn" aria-pressed="false" onclick="setPersona('admin', true)">אדמין</button>
       </span>
     </div>
     <span>שלום, דנה לוי</span>
@@ -11366,10 +11366,14 @@
   });
   window.addEventListener('resize', closePreviewHqStatusMenu);
 
-  function setPersona(persona) {
+  function setPersona(persona, goToAdminSettings) {
     const p = (persona === 'hq' || persona === 'admin') ? persona : 'banker';
     const wasHqLike = isHqLikePersona();
     localStorage.setItem('demoPersona', p);
+    if (p === 'admin' && goToAdminSettings) {
+      window.location.href = 'admin-settings.html';
+      return;
+    }
     document.body.dataset.persona = p;
     const bankerBtn = document.getElementById('personaBankerBtn');
     const hqBtn = document.getElementById('personaHqBtn');
