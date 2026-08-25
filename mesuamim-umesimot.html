@@ -1802,8 +1802,8 @@
       gap: 6px;
       margin-inline-start: 0;
     }
-    body[data-persona="hq"] .preview-hq-status,
-    body[data-persona="hq"] #previewHqDivider {
+    body:is([data-persona="hq"], [data-persona="admin"]) .preview-hq-status,
+    body:is([data-persona="hq"], [data-persona="admin"]) #previewHqDivider {
       display: none !important;
     }
     .preview-hq-status-wrap {
@@ -1948,11 +1948,11 @@
     }
     .inbox-hq-status.open .preview-hq-status-menu { display: block; }
     .inbox-hq-status.open .preview-hq-status-caret { transform: rotate(180deg); }
-    body[data-persona="hq"] .inbox-row .capsule-select:not(.capsule-select--filter) {
+    body:is([data-persona="hq"], [data-persona="admin"]) .inbox-row .capsule-select:not(.capsule-select--filter) {
       display: none;
     }
-    body[data-persona="hq"] .inbox-banker-tag,
-    body[data-persona="hq"] .inbox-hq-status {
+    body:is([data-persona="hq"], [data-persona="admin"]) .inbox-banker-tag,
+    body:is([data-persona="hq"], [data-persona="admin"]) .inbox-hq-status {
       display: inline-flex;
     }
     /* Banker: after טופל, show HQ result status next to the banker capsule */
@@ -2581,9 +2581,6 @@
     .docs-precheck-panel[hidden],
     .docs-execution-panel[hidden] {
       display: none !important;
-    }
-    #docsPrecheckCat > .category-header {
-      display: none;
     }
     .inbox-uploaded-file {
       display: none;
@@ -3949,24 +3946,6 @@
     .docs-sidebar .category-body { padding: 0; }
     .docs-sidebar .category-body .inbox-row:last-child { border-bottom: none; }
     .docs-sidebar .category:last-child { border-bottom: none; }
-    .precheck-borrower-example-doc {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 16px 16px;
-      border-bottom: 1px solid var(--border-light);
-      cursor: default;
-      transition: background 0.12s;
-    }
-    .precheck-borrower-example-doc:hover { background: transparent; }
-    .precheck-borrower-example-doc:last-child { border-bottom: none; }
-    .precheck-borrower-example-doc .inbox-info { flex: 1; min-width: 0; }
-    .precheck-borrower-example-status {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-faint);
-      white-space: nowrap;
-    }
     .inbox-row {
       display: flex;
       align-items: center;
@@ -4130,7 +4109,7 @@
       line-height: 1.45;
     }
     /* Missing/unuploaded docs never reach HQ — only after upload + טופל */
-    body[data-persona="hq"]:not(.case-page-empty-docs) .inbox-row--missing {
+    body:is([data-persona="hq"], [data-persona="admin"]):not(.case-page-empty-docs) .inbox-row--missing {
       display: none !important;
     }
     .inbox-meta-divider {
@@ -5432,6 +5411,217 @@
       background: #C5CAD6;
       border-radius: 99px;
     }
+    .appraisal-analysis-card {
+      background: #F3F4F7;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 14px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .appraisal-analysis-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--navy);
+    }
+    .appraisal-analysis-header-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      color: var(--navy);
+    }
+    .appraisal-analysis-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--navy);
+    }
+    .appraisal-flag {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: #fff;
+    }
+    .appraisal-flag.is-red {
+      background: #FDECEC;
+      border-color: #F3B6B6;
+    }
+    .appraisal-flag.is-yellow {
+      background: #FFF6E0;
+      border-color: #F0D48A;
+    }
+    .appraisal-flag-top {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .appraisal-flag-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+    .appraisal-flag.is-red .appraisal-flag-icon { color: #D64545; }
+    .appraisal-flag.is-yellow .appraisal-flag-icon { color: #D4A017; }
+    .appraisal-flag-label {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--navy);
+    }
+    .appraisal-flag-text {
+      margin: 0;
+      padding-right: 23px;
+      padding-left: 56px;
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--text-body);
+    }
+    .appraisal-flag-feedback {
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .appraisal-flag-feedback-btn {
+      width: 28px;
+      height: 28px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: #6B7280;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    .appraisal-flag-feedback-btn:hover {
+      background: rgba(31, 41, 55, 0.08);
+      color: var(--navy);
+    }
+    .appraisal-flag-feedback-btn.is-selected {
+      color: var(--navy);
+      background: rgba(31, 41, 55, 0.1);
+    }
+    .appraisal-flag-feedback-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+    .appraisal-analysis-footer {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+      margin-top: 2px;
+    }
+    .appraisal-analysis-full-btn {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      gap: 7px;
+      border: 1px solid #1F2937;
+      background: transparent;
+      color: #1F2937;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.2;
+      cursor: pointer;
+    }
+    .appraisal-analysis-full-btn:hover {
+      background: rgba(31, 41, 55, 0.04);
+    }
+    .appraisal-analysis-full-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+    .appraisal-detailed-feedback {
+      border-top: 1px solid #E2E5EC;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .appraisal-detailed-feedback-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+    .appraisal-detailed-feedback-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .appraisal-detailed-feedback-textarea {
+      width: 100%;
+      box-sizing: border-box;
+      min-height: 84px;
+      resize: vertical;
+      border: 1px solid #D5DAE3;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text-body);
+      background: #fff;
+    }
+    .appraisal-detailed-feedback-textarea:focus {
+      outline: none;
+      border-color: var(--navy);
+    }
+    .appraisal-detailed-feedback-textarea::placeholder {
+      color: var(--text-faint);
+    }
+    .appraisal-detailed-feedback-actions {
+      display: flex;
+      justify-content: flex-start;
+      gap: 8px;
+    }
+    .appraisal-detailed-feedback-submit {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      background: var(--navy);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .appraisal-detailed-feedback-submit:hover {
+      filter: brightness(1.06);
+    }
+    .appraisal-detailed-feedback-submit:disabled {
+      opacity: 0.55;
+      cursor: default;
+      filter: none;
+    }
+    .appraisal-detailed-feedback-success {
+      display: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #1F7A4D;
+      line-height: 1.4;
+    }
+    .appraisal-detailed-feedback-success.is-visible {
+      display: block;
+    }
     .doc-summary-card {
       background: var(--surface);
       border: 1px solid var(--border-light);
@@ -5684,13 +5874,17 @@
 <body>
 
 <header class="header">
-  <div class="header-logo"><img src="logo-habeinleumi.svg" alt="הבינלאומי — משקיעים בך" class="header-logo-img"></div>
+  <div class="header-logo"><img src="logo-mashkanta-better.png" alt="משכנתה BETTER" class="header-logo-img"></div>
   <div class="header-user">
+    <button type="button" class="admin-settings-btn" id="adminSettingsBtn" hidden aria-label="הגדרות אדמין" title="הגדרות" onclick="openAdminSettings()">
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6.7 1.85h2.6l.35 1.45a4.7 4.7 0 0 1 1.15.66l1.45-.45 1.3 2.25-1.1 1a4.8 4.8 0 0 1 0 1.32l1.1 1-1.3 2.25-1.45-.45a4.7 4.7 0 0 1-1.15.66l-.35 1.45H6.7l-.35-1.45a4.7 4.7 0 0 1-1.15-.66l-1.45.45-1.3-2.25 1.1-1a4.8 4.8 0 0 1 0-1.32l-1.1-1 1.3-2.25 1.45.45a4.7 4.7 0 0 1 1.15-.66L6.7 1.85Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><circle cx="8" cy="8" r="1.85" stroke="currentColor" stroke-width="1.25"/></svg>
+    </button>
     <div class="persona-toggle" id="personaToggle" aria-label="בחירת פרסונה">
       <span class="persona-toggle-label">פרסונה:</span>
       <span class="persona-toggle-seg" role="group" aria-label="פרסונה">
         <button type="button" class="persona-toggle-btn" id="personaBankerBtn" aria-pressed="true" onclick="setPersona('banker')">בנקאי</button>
         <button type="button" class="persona-toggle-btn" id="personaHqBtn" aria-pressed="false" onclick="setPersona('hq')">מטה</button>
+        <button type="button" class="persona-toggle-btn" id="personaAdminBtn" aria-pressed="false" onclick="setPersona('admin')">אדמין</button>
       </span>
     </div>
     <span>שלום, דנה לוי</span>
@@ -6010,73 +6204,101 @@
           <button type="button" class="doc-notes-close" onclick="closeDocSidePanel()" aria-label="סגור">&times;</button>
         </div>
         <div class="doc-notes-list" id="docNotesList"></div>
-        <div class="doc-summary-body" id="docSummaryBody" aria-label="דו״ח מסכם">
-          <div class="doc-ai-section-title" id="docSummarySectionTitle">דו״ח מסכם</div>
-          <section class="doc-summary-card">
-            <div class="doc-summary-card-header">
-              <span class="doc-summary-card-num">1</span>
-              <h3 class="doc-summary-card-title">1. סקירת נכס</h3>
+        <div class="doc-summary-body" id="docSummaryBody" aria-label="דו״ח שמאות מסכם">
+          <div class="doc-ai-section-title" id="docSummarySectionTitle">דו״ח שמאות מסכם</div>
+          <section class="appraisal-analysis-card" aria-label="ניתוח שמאות">
+            <div class="appraisal-analysis-header">
+              <svg class="appraisal-analysis-header-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.5 2.5h6.2L14 5.9V14.5a1 1 0 0 1-1 1H4.5a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/><path d="M10.5 2.7V5.8H13.6" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/><circle cx="8.2" cy="10.2" r="2.35" stroke="currentColor" stroke-width="1.25"/><path d="m9.85 11.85 1.55 1.55" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>
+              <h3 class="appraisal-analysis-title">ניתוח שמאות</h3>
             </div>
-            <div class="doc-summary-kv">
-              <div class="doc-summary-kv-row"><div class="doc-summary-kv-label">כתובת</div><div class="doc-summary-kv-value">רחוב הלילך 5, יבנה, גוש 4944, חלקה 126, תת חלקה 13</div></div>
-              <div class="doc-summary-kv-row"><div class="doc-summary-kv-label">סוג נכס</div><div class="doc-summary-kv-value">דירת מגורים בבית משותף</div></div>
-              <div class="doc-summary-kv-row"><div class="doc-summary-kv-label">קומה</div><div class="doc-summary-kv-value">חמישית / 6 קומות</div></div>
-              <div class="doc-summary-kv-row"><div class="doc-summary-kv-label">שטח רשום / שטח מדוד</div><div class="doc-summary-kv-value">112 מ"ר / 112 מ"ר</div></div>
-              <div class="doc-summary-kv-row"><div class="doc-summary-kv-label">מצב פיזי</div><div class="doc-summary-kv-value">טובה</div></div>
-              <div class="doc-summary-kv-row"><div class="doc-summary-kv-label">מצב הזכויות בנכס (סעיף 7)</div><div class="doc-summary-kv-value">[מוסתר], חלק 1/1</div></div>
-              <div class="doc-summary-kv-row"><div class="doc-summary-kv-label">מהות הזכויות בנכס (סעיף 8)</div><div class="doc-summary-kv-value">בעלות</div></div>
-              <div class="doc-summary-kv-row"><div class="doc-summary-kv-label">האם זיהוי הנכס תואם לזכויות המשפטיות (סעיף 10)</div><div class="doc-summary-kv-value">כן</div></div>
-              <div class="doc-summary-kv-row"><div class="doc-summary-kv-label">מי מתגורר בנכס ושייכותו</div><div class="doc-summary-kv-value">לא צוין בדוח</div></div>
-              <div class="doc-summary-kv-row"><div class="doc-summary-kv-label">פרטי שכירות (סעיף 11)</div><div class="doc-summary-kv-value">הנכס אינו מושכר</div></div>
-              <div class="doc-summary-kv-row"><div class="doc-summary-kv-label">שם מציג/ת הנכס ושייכותו</div><div class="doc-summary-kv-value">לא צוין בדוח</div></div>
-            </div>
-          </section>
 
-          <section class="doc-summary-card">
-            <div class="doc-summary-card-header">
-              <span class="doc-summary-card-num">4</span>
-              <h3 class="doc-summary-card-title">4. סיכום כללי</h3>
-            </div>
-            <ul class="doc-summary-list">
-              <li class="doc-summary-list-item"><span class="doc-summary-bullet" aria-hidden="true"></span><span><strong>התאמה לזכויות משפטיות:</strong> כן. הנכס תואם לזכויות המשפטיות המוצעות כבטוחה.</span></li>
-              <li class="doc-summary-list-item"><span class="doc-summary-bullet" aria-hidden="true"></span><span><strong>מהות הנכס:</strong> מגורים.</span></li>
-              <li class="doc-summary-list-item"><span class="doc-summary-bullet" aria-hidden="true"></span><span><strong>גיל הנכס / שנת בניה:</strong> 2022 (בנייה רוויה במסגרת פרויקט תמ״א 38).</span></li>
-              <li class="doc-summary-list-item"><span class="doc-summary-bullet" aria-hidden="true"></span><span><strong>מצב פיזי:</strong> טובה.</span></li>
-              <li class="doc-summary-list-item"><span class="doc-summary-bullet" aria-hidden="true"></span><span><strong>נכס מחולק/מפוצל:</strong> לא.</span></li>
-              <li class="doc-summary-list-item"><span class="doc-summary-bullet" aria-hidden="true"></span><span><strong>פער בין שווי רכישה לשווי שוק:</strong> 9.3% (חישוב: (2,350,000 − 2,150,000) / 2,150,000).</span></li>
-              <li class="doc-summary-list-item"><span class="doc-summary-bullet" aria-hidden="true"></span><span><strong>פער בין הנכס בפועל לרישום המשפטי:</strong> קיימת חריגת בניה (סגירת מרפסת) שאינה תואמת את ההיתר.</span></li>
-              <li class="doc-summary-list-item"><span class="doc-summary-bullet" aria-hidden="true"></span><span><strong>דגלים אדומים שנמצאו:</strong> לא נמצאו דגלים אדומים.</span></li>
-            </ul>
-          </section>
+            <article class="appraisal-flag is-red">
+              <div class="appraisal-flag-feedback" role="group" aria-label="פידבק">
+                <button type="button" class="appraisal-flag-feedback-btn" aria-label="נכון" data-tooltip="נכון" onclick="setAppraisalFlagFeedback(event, 'up')">
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.1 14.2V7.1H3.2A1.2 1.2 0 0 0 2 8.3v4.7A1.2 1.2 0 0 0 3.2 14.2h1.9Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><path d="M5.1 7.1 6.7 3.2A1.55 1.55 0 0 1 8.15 2.2h.2c.8 0 1.4.75 1.2 1.52L9 6.1h3.55a1.55 1.55 0 0 1 1.52 1.9l-.85 4.05a1.55 1.55 0 0 1-1.52 1.22H5.1" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>
+                </button>
+                <button type="button" class="appraisal-flag-feedback-btn" aria-label="לא נכון" data-tooltip="לא נכון" onclick="setAppraisalFlagFeedback(event, 'down')">
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10.9 1.8v7.1h1.9A1.2 1.2 0 0 0 14 7.7V3A1.2 1.2 0 0 0 12.8 1.8h-1.9Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><path d="M10.9 8.9 9.3 12.8a1.55 1.55 0 0 1-1.45 1h-.2c-.8 0-1.4-.75-1.2-1.52L6.95 9.9H3.4A1.55 1.55 0 0 1 1.88 8l.85-4.05A1.55 1.55 0 0 1 4.25 2.73H10.9" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+              <div class="appraisal-flag-top">
+                <svg class="appraisal-flag-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="currentColor"/><path d="M8 4.6v4.1" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><circle cx="8" cy="11.15" r="0.9" fill="#fff"/></svg>
+                <span class="appraisal-flag-label">דגל אדום</span>
+              </div>
+              <p class="appraisal-flag-text">אין אחריות כלפי הבנק הבינלאומי בהסתמכות על השמאות</p>
+            </article>
 
-          <section class="doc-summary-card">
-            <div class="doc-summary-card-header">
-              <span class="doc-summary-card-num">5</span>
-              <h3 class="doc-summary-card-title">5. דגלים אדומים</h3>
-            </div>
-            <ol class="doc-summary-flag-list">
-              <li class="doc-summary-flag-item"><div class="doc-summary-flag-main"><strong>השמאות לא מופנית לבנק הבינלאומי</strong></div><span class="doc-summary-flag-mark is-danger" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M6 2.2v5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="6" cy="9.5" r="0.95" fill="currentColor"/></svg></span></li>
-              <li class="doc-summary-flag-item"><div class="doc-summary-flag-main"><strong>סכנת קריסה</strong></div><span class="doc-summary-flag-mark is-danger" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M6 2.2v5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="6" cy="9.5" r="0.95" fill="currentColor"/></svg></span></li>
-              <li class="doc-summary-flag-item"><div class="doc-summary-flag-main"><strong>אין אחריות כלפי הבנק הבינלאומי בהסתמכות על השמאות</strong></div><span class="doc-summary-flag-mark is-danger" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M6 2.2v5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="6" cy="9.5" r="0.95" fill="currentColor"/></svg></span></li>
-              <li class="doc-summary-flag-item"><div class="doc-summary-flag-main"><strong>קיים דייר מוגן בנכס</strong></div><span class="doc-summary-flag-mark is-danger" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M6 2.2v5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="6" cy="9.5" r="0.95" fill="currentColor"/></svg></span></li>
-            </ol>
-            <p class="doc-summary-footnote">לא נמצאו דגלים אדומים.</p>
-          </section>
+            <article class="appraisal-flag is-yellow">
+              <div class="appraisal-flag-feedback" role="group" aria-label="פידבק">
+                <button type="button" class="appraisal-flag-feedback-btn" aria-label="נכון" data-tooltip="נכון" onclick="setAppraisalFlagFeedback(event, 'up')">
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.1 14.2V7.1H3.2A1.2 1.2 0 0 0 2 8.3v4.7A1.2 1.2 0 0 0 3.2 14.2h1.9Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><path d="M5.1 7.1 6.7 3.2A1.55 1.55 0 0 1 8.15 2.2h.2c.8 0 1.4.75 1.2 1.52L9 6.1h3.55a1.55 1.55 0 0 1 1.52 1.9l-.85 4.05a1.55 1.55 0 0 1-1.52 1.22H5.1" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>
+                </button>
+                <button type="button" class="appraisal-flag-feedback-btn" aria-label="לא נכון" data-tooltip="לא נכון" onclick="setAppraisalFlagFeedback(event, 'down')">
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10.9 1.8v7.1h1.9A1.2 1.2 0 0 0 14 7.7V3A1.2 1.2 0 0 0 12.8 1.8h-1.9Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><path d="M10.9 8.9 9.3 12.8a1.55 1.55 0 0 1-1.45 1h-.2c-.8 0-1.4-.75-1.2-1.52L6.95 9.9H3.4A1.55 1.55 0 0 1 1.88 8l.85-4.05A1.55 1.55 0 0 1 4.25 2.73H10.9" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+              <div class="appraisal-flag-top">
+                <svg class="appraisal-flag-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.2 14.3 13.4H1.7L8 2.2Z" fill="currentColor"/><path d="M8 6.2v3.3" stroke="#1F2937" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11.35" r="0.85" fill="#1F2937"/></svg>
+                <span class="appraisal-flag-label">דגל צהוב</span>
+              </div>
+              <p class="appraisal-flag-text">פער שטחים בין מדוד לרשום גדול מ-20%</p>
+            </article>
 
-          <section class="doc-summary-card">
-            <div class="doc-summary-card-header">
-              <span class="doc-summary-card-num">6</span>
-              <h3 class="doc-summary-card-title">6. דגלים צהובים</h3>
+            <article class="appraisal-flag is-yellow">
+              <div class="appraisal-flag-feedback" role="group" aria-label="פידבק">
+                <button type="button" class="appraisal-flag-feedback-btn" aria-label="נכון" data-tooltip="נכון" onclick="setAppraisalFlagFeedback(event, 'up')">
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.1 14.2V7.1H3.2A1.2 1.2 0 0 0 2 8.3v4.7A1.2 1.2 0 0 0 3.2 14.2h1.9Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><path d="M5.1 7.1 6.7 3.2A1.55 1.55 0 0 1 8.15 2.2h.2c.8 0 1.4.75 1.2 1.52L9 6.1h3.55a1.55 1.55 0 0 1 1.52 1.9l-.85 4.05a1.55 1.55 0 0 1-1.52 1.22H5.1" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>
+                </button>
+                <button type="button" class="appraisal-flag-feedback-btn" aria-label="לא נכון" data-tooltip="לא נכון" onclick="setAppraisalFlagFeedback(event, 'down')">
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10.9 1.8v7.1h1.9A1.2 1.2 0 0 0 14 7.7V3A1.2 1.2 0 0 0 12.8 1.8h-1.9Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><path d="M10.9 8.9 9.3 12.8a1.55 1.55 0 0 1-1.45 1h-.2c-.8 0-1.4-.75-1.2-1.52L6.95 9.9H3.4A1.55 1.55 0 0 1 1.88 8l.85-4.05A1.55 1.55 0 0 1 4.25 2.73H10.9" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+              <div class="appraisal-flag-top">
+                <svg class="appraisal-flag-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.2 14.3 13.4H1.7L8 2.2Z" fill="currentColor"/><path d="M8 6.2v3.3" stroke="#1F2937" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11.35" r="0.85" fill="#1F2937"/></svg>
+                <span class="appraisal-flag-label">דגל צהוב</span>
+              </div>
+              <p class="appraisal-flag-text">חריגות בניה, הגבלות, שעבודים, צווי הריסה, הפקעות</p>
+            </article>
+
+            <article class="appraisal-flag is-yellow">
+              <div class="appraisal-flag-feedback" role="group" aria-label="פידבק">
+                <button type="button" class="appraisal-flag-feedback-btn" aria-label="נכון" data-tooltip="נכון" onclick="setAppraisalFlagFeedback(event, 'up')">
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.1 14.2V7.1H3.2A1.2 1.2 0 0 0 2 8.3v4.7A1.2 1.2 0 0 0 3.2 14.2h1.9Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><path d="M5.1 7.1 6.7 3.2A1.55 1.55 0 0 1 8.15 2.2h.2c.8 0 1.4.75 1.2 1.52L9 6.1h3.55a1.55 1.55 0 0 1 1.52 1.9l-.85 4.05a1.55 1.55 0 0 1-1.52 1.22H5.1" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>
+                </button>
+                <button type="button" class="appraisal-flag-feedback-btn" aria-label="לא נכון" data-tooltip="לא נכון" onclick="setAppraisalFlagFeedback(event, 'down')">
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10.9 1.8v7.1h1.9A1.2 1.2 0 0 0 14 7.7V3A1.2 1.2 0 0 0 12.8 1.8h-1.9Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><path d="M10.9 8.9 9.3 12.8a1.55 1.55 0 0 1-1.45 1h-.2c-.8 0-1.4-.75-1.2-1.52L6.95 9.9H3.4A1.55 1.55 0 0 1 1.88 8l.85-4.05A1.55 1.55 0 0 1 4.25 2.73H10.9" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+              <div class="appraisal-flag-top">
+                <svg class="appraisal-flag-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.2 14.3 13.4H1.7L8 2.2Z" fill="currentColor"/><path d="M8 6.2v3.3" stroke="#1F2937" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11.35" r="0.85" fill="#1F2937"/></svg>
+                <span class="appraisal-flag-label">דגל צהוב</span>
+              </div>
+              <p class="appraisal-flag-text">הערות בנסח/באישור הזכויות הדורשות בירור</p>
+            </article>
+
+            <div class="appraisal-analysis-footer">
+              <button type="button" class="appraisal-analysis-full-btn" onclick="selectDocument('appraisal')">
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.25 2.5h5.1L12.4 5.6V13a.9.9 0 0 1-.9.9H4.25a.9.9 0 0 1-.9-.9V3.4a.9.9 0 0 1 .9-.9Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M9.2 2.7V5.5h2.8" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                <span>הצג דוח שמאות מלא</span>
+              </button>
+
+              <div class="appraisal-detailed-feedback" id="appraisalDetailedFeedback">
+                <h4 class="appraisal-detailed-feedback-title">כתיבת פידבק מפורט</h4>
+                <div class="appraisal-detailed-feedback-form" id="appraisalDetailedFeedbackForm">
+                  <textarea
+                    class="appraisal-detailed-feedback-textarea"
+                    id="appraisalDetailedFeedbackText"
+                    rows="3"
+                    placeholder="לדוגמה: ההערה לגבי חריגות בניה לא מדויקת..."
+                    aria-label="פידבק מפורט"
+                  ></textarea>
+                  <div class="appraisal-detailed-feedback-actions">
+                    <button type="button" class="appraisal-detailed-feedback-submit" id="appraisalDetailedFeedbackSubmit" onclick="submitAppraisalDetailedFeedback()">שליחת פידבק</button>
+                  </div>
+                  <div class="appraisal-detailed-feedback-success" id="appraisalDetailedFeedbackSuccess" role="status" aria-live="polite">הפידבק נשלח בהצלחה.</div>
+                </div>
+              </div>
             </div>
-            <ol class="doc-summary-flag-list">
-              <li class="doc-summary-flag-item"><div class="doc-summary-flag-main"><strong>לא צורף נספח בטחונות</strong> — לא רלוונטי (שווי נכס נמוך מ-4 מיליון ₪).</div></li>
-              <li class="doc-summary-flag-item"><div class="doc-summary-flag-main"><strong>פער שטחים בין מדוד לרשום גדול מ-20%</strong> — לא נמצא פער (112 מ"ר בשני המדדים).</div></li>
-              <li class="doc-summary-flag-item is-warn"><div class="doc-summary-flag-main"><strong>חריגות בניה, הגבלות, שעבודים, צווי הריסה, הפקעות</strong> — <span class="doc-summary-highlight">קיימת חריגת בניה (סגירת מרפסת ללא היתר) וקיימות הערות בדבר העברה לזרים והערת אזהרה לתמ״א 38.</span></div><span class="doc-summary-flag-mark is-warn" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M6 1.8 10.6 10H1.4L6 1.8Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6 4.6v2.4M6 8.6h.01" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span></li>
-              <li class="doc-summary-flag-item"><div class="doc-summary-flag-main"><strong>חוסר עקביות בנתונים</strong> — לא נמצאו חוסר עקביות.</div></li>
-              <li class="doc-summary-flag-item"><div class="doc-summary-flag-main"><strong>מועד ביצוע השמאות מוקדם ממועד חתימת חוזה הרכישה</strong> — לא נמצא.</div></li>
-              <li class="doc-summary-flag-item"><div class="doc-summary-flag-main"><strong>לא הוצג לשמאי היתר בניה</strong> — לא רלוונטי (רכישת דירה קיימת).</div></li>
-              <li class="doc-summary-flag-item is-warn"><div class="doc-summary-flag-main"><strong>הערות בנסח/באישור הזכויות הדורשות בירור</strong> — <span class="doc-summary-highlight">הערת אזהרה תמ״א 38, הערה בדבר העברה לזרים (מדינת ישראל).</span></div><span class="doc-summary-flag-mark is-warn" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M6 1.8 10.6 10H1.4L6 1.8Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6 4.6v2.4M6 8.6h.01" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span></li>
-            </ol>
           </section>
         </div>
         <div class="doc-notes-compose">
@@ -6260,7 +6482,7 @@
         מסמכים לביצוע <span class="docs-sidebar-tab-count" id="docsTabExecCount">(19)</span>
       </button>
       <button type="button" class="docs-sidebar-tab" id="docsTabPrecheck" role="tab" aria-selected="false" data-docs-tab="precheck" onclick="switchDocsSidebarTab('precheck')">
-        בדיקת קדם <span class="docs-sidebar-tab-count" id="docsTabPrecheckCount">(7)</span>
+        בדיקת קדם <span class="docs-sidebar-tab-count" id="docsTabPrecheckCount">(18)</span>
       </button>
     </div>
   </div>
@@ -6611,226 +6833,238 @@
     <p class="docs-precheck-loading-text">טוען מסמכים לטיפול</p>
   </div>
   <div class="inbox-list" id="docsListPrecheck">
-    <div id="docsPrecheckBorrowerExamples" style="display:none;">
-      <div class="category" id="docsPrecheckBorrower1Cat">
-        <div class="category-header" onclick="toggleCat('docsPrecheckBorrower1Cat')">
-          <div class="category-name">לווה א׳: יונתן לוי <span class="category-badge">3</span></div>
-          <span class="chevron"></span>
-        </div>
-        <div class="category-body">
-          <div class="inbox-row precheck-borrower-example-doc">
-            <div class="inbox-info">
-              <div class="inbox-name">תעודת זהות</div>
-              <div class="inbox-code">משכ 701 · יונתן</div>
-            </div>
-            <select class="status-select pending" disabled>
-              <option value="pending" selected>ממתין לבדיקה</option>
-              <option value="returned">חזר לטיפול</option>
-              <option value="done">טופל</option>
-              <option value="notrelevant">לא רלוונטי</option>
-            </select>
-          </div>
-          <div class="inbox-row precheck-borrower-example-doc">
-            <div class="inbox-info">
-              <div class="inbox-name">אישור יתרות בנקאי</div>
-              <div class="inbox-code">משכ 702 · יונתן</div>
-            </div>
-            <select class="status-select pending" disabled>
-              <option value="pending" selected>ממתין לבדיקה</option>
-              <option value="returned">חזר לטיפול</option>
-              <option value="done">טופל</option>
-              <option value="notrelevant">לא רלוונטי</option>
-            </select>
-          </div>
-          <div class="inbox-row precheck-borrower-example-doc">
-            <div class="inbox-info">
-              <div class="inbox-name">דוח ריכוז נתונים</div>
-              <div class="inbox-code">משכ 706 · יונתן</div>
-            </div>
-            <select class="status-select pending" disabled>
-              <option value="pending" selected>ממתין לבדיקה</option>
-              <option value="returned">חזר לטיפול</option>
-              <option value="done">טופל</option>
-              <option value="notrelevant">לא רלוונטי</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <div class="category" id="docsPrecheckBorrower2Cat">
-        <div class="category-header" onclick="toggleCat('docsPrecheckBorrower2Cat')">
-          <div class="category-name">לווה ב׳: שירה כהן <span class="category-badge">3</span></div>
-          <span class="chevron"></span>
-        </div>
-        <div class="category-body">
-          <div class="inbox-row precheck-borrower-example-doc">
-            <div class="inbox-info">
-              <div class="inbox-name">תעודת זהות</div>
-              <div class="inbox-code">משכ 701 · שירה</div>
-            </div>
-            <select class="status-select pending" disabled>
-              <option value="pending" selected>ממתין לבדיקה</option>
-              <option value="returned">חזר לטיפול</option>
-              <option value="done">טופל</option>
-              <option value="notrelevant">לא רלוונטי</option>
-            </select>
-          </div>
-          <div class="inbox-row precheck-borrower-example-doc">
-            <div class="inbox-info">
-              <div class="inbox-name">אישור יתרות בנקאי</div>
-              <div class="inbox-code">משכ 702 · שירה</div>
-            </div>
-            <select class="status-select pending" disabled>
-              <option value="pending" selected>ממתין לבדיקה</option>
-              <option value="returned">חזר לטיפול</option>
-              <option value="done">טופל</option>
-              <option value="notrelevant">לא רלוונטי</option>
-            </select>
-          </div>
-          <div class="inbox-row precheck-borrower-example-doc">
-            <div class="inbox-info">
-              <div class="inbox-name">דוח ריכוז נתונים</div>
-              <div class="inbox-code">משכ 706 · שירה</div>
-            </div>
-            <select class="status-select pending" disabled>
-              <option value="pending" selected>ממתין לבדיקה</option>
-              <option value="returned">חזר לטיפול</option>
-              <option value="done">טופל</option>
-              <option value="notrelevant">לא רלוונטי</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <div class="category" id="docsPrecheckBorrower3Cat">
-        <div class="category-header" onclick="toggleCat('docsPrecheckBorrower3Cat')">
-          <div class="category-name">לווה ג׳: דניאל ישראלי <span class="category-badge">3</span></div>
-          <span class="chevron"></span>
-        </div>
-        <div class="category-body">
-          <div class="inbox-row precheck-borrower-example-doc">
-            <div class="inbox-info">
-              <div class="inbox-name">תעודת זהות</div>
-              <div class="inbox-code">משכ 701 · דניאל</div>
-            </div>
-            <select class="status-select pending" disabled>
-              <option value="pending" selected>ממתין לבדיקה</option>
-              <option value="returned">חזר לטיפול</option>
-              <option value="done">טופל</option>
-              <option value="notrelevant">לא רלוונטי</option>
-            </select>
-          </div>
-          <div class="inbox-row precheck-borrower-example-doc">
-            <div class="inbox-info">
-              <div class="inbox-name">אישור יתרות בנקאי</div>
-              <div class="inbox-code">משכ 702 · דניאל</div>
-            </div>
-            <select class="status-select pending" disabled>
-              <option value="pending" selected>ממתין לבדיקה</option>
-              <option value="returned">חזר לטיפול</option>
-              <option value="done">טופל</option>
-              <option value="notrelevant">לא רלוונטי</option>
-            </select>
-          </div>
-          <div class="inbox-row precheck-borrower-example-doc">
-            <div class="inbox-info">
-              <div class="inbox-name">דוח ריכוז נתונים</div>
-              <div class="inbox-code">משכ 706 · דניאל</div>
-            </div>
-            <select class="status-select pending" disabled>
-              <option value="pending" selected>ממתין לבדיקה</option>
-              <option value="returned">חזר לטיפול</option>
-              <option value="done">טופל</option>
-              <option value="notrelevant">לא רלוונטי</option>
-            </select>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="category" id="docsPrecheckCat">
-      <div class="category-header">
-        <div class="category-name">מסמכים לבדיקת קדם <span class="category-badge">7</span></div>
+    <div class="category" id="docsPrecheckBorrower1Cat">
+      <div class="category-header" onclick="toggleCat('docsPrecheckBorrower1Cat')">
+        <div class="category-name">לווה א׳: יונתן לוי <span class="category-badge">6</span></div>
+        <span class="chevron"></span>
       </div>
       <div class="category-body">
-        <div class="inbox-row" data-doc="pcId" onclick="selectDocument('pcId')">
+        <div class="inbox-row" data-doc="pc1Id" onclick="selectDocument('pc1Id')">
           <div class="inbox-info">
             <div class="inbox-name">תעודת זהות</div>
             <div class="inbox-code">משכ 701</div>
           </div>
-          <select class="status-select complete" data-doc="pcId" onclick="event.stopPropagation()" onchange="updateStatus(this)">
+          <select class="status-select complete" data-doc="pc1Id" onclick="event.stopPropagation()" onchange="updateStatus(this)">
             <option value="pending">ממתין לבדיקה</option>
             <option value="returned">חזר לטיפול</option>
             <option value="done" selected>טופל</option>
             <option value="notrelevant">לא רלוונטי</option>
           </select>
         </div>
-        <div class="inbox-row" data-doc="pcBank" onclick="selectDocument('pcBank')">
+        <div class="inbox-row" data-doc="pc1Bank" onclick="selectDocument('pc1Bank')">
           <div class="inbox-info">
             <div class="inbox-name">אישור יתרות בנקאי</div>
             <div class="inbox-code">משכ 702</div>
           </div>
-          <select class="status-select complete" data-doc="pcBank" onclick="event.stopPropagation()" onchange="updateStatus(this)">
+          <select class="status-select complete" data-doc="pc1Bank" onclick="event.stopPropagation()" onchange="updateStatus(this)">
             <option value="pending">ממתין לבדיקה</option>
             <option value="returned">חזר לטיפול</option>
             <option value="done" selected>טופל</option>
             <option value="notrelevant">לא רלוונטי</option>
           </select>
         </div>
-        <div class="inbox-row" data-doc="pcTabu" onclick="selectDocument('pcTabu')">
-          <div class="inbox-info">
-            <div class="inbox-name">נסח טאבו</div>
-            <div class="inbox-code">משכ 703</div>
-          </div>
-          <select class="status-select complete" data-doc="pcTabu" onclick="event.stopPropagation()" onchange="updateStatus(this)">
-            <option value="pending">ממתין לבדיקה</option>
-            <option value="returned">חזר לטיפול</option>
-            <option value="done" selected>טופל</option>
-            <option value="notrelevant">לא רלוונטי</option>
-          </select>
-        </div>
-        <div class="inbox-row" data-doc="pcContract" onclick="selectDocument('pcContract')">
-          <div class="inbox-info">
-            <div class="inbox-name">חוזה רכישה חתום</div>
-            <div class="inbox-code">משכ 704</div>
-          </div>
-          <select class="status-select complete" data-doc="pcContract" onclick="event.stopPropagation()" onchange="updateStatus(this)">
-            <option value="pending">ממתין לבדיקה</option>
-            <option value="returned">חזר לטיפול</option>
-            <option value="done" selected>טופל</option>
-            <option value="notrelevant">לא רלוונטי</option>
-          </select>
-        </div>
-        <div class="inbox-row" data-doc="pcSalary" onclick="selectDocument('pcSalary')">
+        <div class="inbox-row" data-doc="pc1Salary" onclick="selectDocument('pc1Salary')">
           <div class="inbox-info">
             <div class="inbox-name">אישור משכורת</div>
             <div class="inbox-code">משכ 705</div>
           </div>
-          <select class="status-select complete" data-doc="pcSalary" onclick="event.stopPropagation()" onchange="updateStatus(this)">
+          <select class="status-select complete" data-doc="pc1Salary" onclick="event.stopPropagation()" onchange="updateStatus(this)">
             <option value="pending">ממתין לבדיקה</option>
             <option value="returned">חזר לטיפול</option>
             <option value="done" selected>טופל</option>
             <option value="notrelevant">לא רלוונטי</option>
           </select>
         </div>
-        <div class="inbox-row" data-doc="pcCredit" onclick="selectDocument('pcCredit')">
+        <div class="inbox-row" data-doc="pc1Credit" onclick="selectDocument('pc1Credit')">
           <div class="inbox-info">
             <div class="inbox-name">דוח ריכוז נתונים</div>
             <div class="inbox-code">משכ 706</div>
           </div>
-          <select class="status-select complete" data-doc="pcCredit" onclick="event.stopPropagation()" onchange="updateStatus(this)">
+          <select class="status-select complete" data-doc="pc1Credit" onclick="event.stopPropagation()" onchange="updateStatus(this)">
             <option value="pending">ממתין לבדיקה</option>
             <option value="returned">חזר לטיפול</option>
             <option value="done" selected>טופל</option>
             <option value="notrelevant">לא רלוונטי</option>
           </select>
         </div>
-        <div class="inbox-row" data-doc="pcPurchaseTax" onclick="selectDocument('pcPurchaseTax')">
+        <div class="inbox-row" data-doc="pc1Tabu" onclick="selectDocument('pc1Tabu')">
+          <div class="inbox-info">
+            <div class="inbox-name">נסח טאבו</div>
+            <div class="inbox-code">משכ 703</div>
+          </div>
+          <select class="status-select complete" data-doc="pc1Tabu" onclick="event.stopPropagation()" onchange="updateStatus(this)">
+            <option value="pending">ממתין לבדיקה</option>
+            <option value="returned">חזר לטיפול</option>
+            <option value="done" selected>טופל</option>
+            <option value="notrelevant">לא רלוונטי</option>
+          </select>
+        </div>
+        <div class="inbox-row" data-doc="pc1Tax" onclick="selectDocument('pc1Tax')">
           <div class="inbox-info">
             <div class="inbox-name">אישור מס רכישה</div>
             <div class="inbox-code">משכ 707</div>
           </div>
-          <select class="status-select complete" data-doc="pcPurchaseTax" onclick="event.stopPropagation()" onchange="updateStatus(this)">
+          <select class="status-select complete" data-doc="pc1Tax" onclick="event.stopPropagation()" onchange="updateStatus(this)">
+            <option value="pending">ממתין לבדיקה</option>
+            <option value="returned">חזר לטיפול</option>
+            <option value="done" selected>טופל</option>
+            <option value="notrelevant">לא רלוונטי</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="category" id="docsPrecheckBorrower2Cat">
+      <div class="category-header" onclick="toggleCat('docsPrecheckBorrower2Cat')">
+        <div class="category-name">לווה ב׳: שירה כהן <span class="category-badge">6</span></div>
+        <span class="chevron"></span>
+      </div>
+      <div class="category-body">
+        <div class="inbox-row" data-doc="pc2Id" onclick="selectDocument('pc2Id')">
+          <div class="inbox-info">
+            <div class="inbox-name">תעודת זהות</div>
+            <div class="inbox-code">משכ 701</div>
+          </div>
+          <select class="status-select complete" data-doc="pc2Id" onclick="event.stopPropagation()" onchange="updateStatus(this)">
+            <option value="pending">ממתין לבדיקה</option>
+            <option value="returned">חזר לטיפול</option>
+            <option value="done" selected>טופל</option>
+            <option value="notrelevant">לא רלוונטי</option>
+          </select>
+        </div>
+        <div class="inbox-row" data-doc="pc2Bank" onclick="selectDocument('pc2Bank')">
+          <div class="inbox-info">
+            <div class="inbox-name">אישור יתרות בנקאי</div>
+            <div class="inbox-code">משכ 702</div>
+          </div>
+          <select class="status-select complete" data-doc="pc2Bank" onclick="event.stopPropagation()" onchange="updateStatus(this)">
+            <option value="pending">ממתין לבדיקה</option>
+            <option value="returned">חזר לטיפול</option>
+            <option value="done" selected>טופל</option>
+            <option value="notrelevant">לא רלוונטי</option>
+          </select>
+        </div>
+        <div class="inbox-row" data-doc="pc2Salary" onclick="selectDocument('pc2Salary')">
+          <div class="inbox-info">
+            <div class="inbox-name">אישור משכורת</div>
+            <div class="inbox-code">משכ 705</div>
+          </div>
+          <select class="status-select complete" data-doc="pc2Salary" onclick="event.stopPropagation()" onchange="updateStatus(this)">
+            <option value="pending">ממתין לבדיקה</option>
+            <option value="returned">חזר לטיפול</option>
+            <option value="done" selected>טופל</option>
+            <option value="notrelevant">לא רלוונטי</option>
+          </select>
+        </div>
+        <div class="inbox-row" data-doc="pc2Credit" onclick="selectDocument('pc2Credit')">
+          <div class="inbox-info">
+            <div class="inbox-name">דוח ריכוז נתונים</div>
+            <div class="inbox-code">משכ 706</div>
+          </div>
+          <select class="status-select complete" data-doc="pc2Credit" onclick="event.stopPropagation()" onchange="updateStatus(this)">
+            <option value="pending">ממתין לבדיקה</option>
+            <option value="returned">חזר לטיפול</option>
+            <option value="done" selected>טופל</option>
+            <option value="notrelevant">לא רלוונטי</option>
+          </select>
+        </div>
+        <div class="inbox-row" data-doc="pc2Tabu" onclick="selectDocument('pc2Tabu')">
+          <div class="inbox-info">
+            <div class="inbox-name">נסח טאבו</div>
+            <div class="inbox-code">משכ 703</div>
+          </div>
+          <select class="status-select complete" data-doc="pc2Tabu" onclick="event.stopPropagation()" onchange="updateStatus(this)">
+            <option value="pending">ממתין לבדיקה</option>
+            <option value="returned">חזר לטיפול</option>
+            <option value="done" selected>טופל</option>
+            <option value="notrelevant">לא רלוונטי</option>
+          </select>
+        </div>
+        <div class="inbox-row" data-doc="pc2Tax" onclick="selectDocument('pc2Tax')">
+          <div class="inbox-info">
+            <div class="inbox-name">אישור מס רכישה</div>
+            <div class="inbox-code">משכ 707</div>
+          </div>
+          <select class="status-select complete" data-doc="pc2Tax" onclick="event.stopPropagation()" onchange="updateStatus(this)">
+            <option value="pending">ממתין לבדיקה</option>
+            <option value="returned">חזר לטיפול</option>
+            <option value="done" selected>טופל</option>
+            <option value="notrelevant">לא רלוונטי</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="category" id="docsPrecheckBorrower3Cat">
+      <div class="category-header" onclick="toggleCat('docsPrecheckBorrower3Cat')">
+        <div class="category-name">לווה ג׳: דניאל ישראלי <span class="category-badge">6</span></div>
+        <span class="chevron"></span>
+      </div>
+      <div class="category-body">
+        <div class="inbox-row" data-doc="pc3Id" onclick="selectDocument('pc3Id')">
+          <div class="inbox-info">
+            <div class="inbox-name">תעודת זהות</div>
+            <div class="inbox-code">משכ 701</div>
+          </div>
+          <select class="status-select complete" data-doc="pc3Id" onclick="event.stopPropagation()" onchange="updateStatus(this)">
+            <option value="pending">ממתין לבדיקה</option>
+            <option value="returned">חזר לטיפול</option>
+            <option value="done" selected>טופל</option>
+            <option value="notrelevant">לא רלוונטי</option>
+          </select>
+        </div>
+        <div class="inbox-row" data-doc="pc3Bank" onclick="selectDocument('pc3Bank')">
+          <div class="inbox-info">
+            <div class="inbox-name">אישור יתרות בנקאי</div>
+            <div class="inbox-code">משכ 702</div>
+          </div>
+          <select class="status-select complete" data-doc="pc3Bank" onclick="event.stopPropagation()" onchange="updateStatus(this)">
+            <option value="pending">ממתין לבדיקה</option>
+            <option value="returned">חזר לטיפול</option>
+            <option value="done" selected>טופל</option>
+            <option value="notrelevant">לא רלוונטי</option>
+          </select>
+        </div>
+        <div class="inbox-row" data-doc="pc3Salary" onclick="selectDocument('pc3Salary')">
+          <div class="inbox-info">
+            <div class="inbox-name">אישור משכורת</div>
+            <div class="inbox-code">משכ 705</div>
+          </div>
+          <select class="status-select complete" data-doc="pc3Salary" onclick="event.stopPropagation()" onchange="updateStatus(this)">
+            <option value="pending">ממתין לבדיקה</option>
+            <option value="returned">חזר לטיפול</option>
+            <option value="done" selected>טופל</option>
+            <option value="notrelevant">לא רלוונטי</option>
+          </select>
+        </div>
+        <div class="inbox-row" data-doc="pc3Credit" onclick="selectDocument('pc3Credit')">
+          <div class="inbox-info">
+            <div class="inbox-name">דוח ריכוז נתונים</div>
+            <div class="inbox-code">משכ 706</div>
+          </div>
+          <select class="status-select complete" data-doc="pc3Credit" onclick="event.stopPropagation()" onchange="updateStatus(this)">
+            <option value="pending">ממתין לבדיקה</option>
+            <option value="returned">חזר לטיפול</option>
+            <option value="done" selected>טופל</option>
+            <option value="notrelevant">לא רלוונטי</option>
+          </select>
+        </div>
+        <div class="inbox-row" data-doc="pc3Tabu" onclick="selectDocument('pc3Tabu')">
+          <div class="inbox-info">
+            <div class="inbox-name">נסח טאבו</div>
+            <div class="inbox-code">משכ 703</div>
+          </div>
+          <select class="status-select complete" data-doc="pc3Tabu" onclick="event.stopPropagation()" onchange="updateStatus(this)">
+            <option value="pending">ממתין לבדיקה</option>
+            <option value="returned">חזר לטיפול</option>
+            <option value="done" selected>טופל</option>
+            <option value="notrelevant">לא רלוונטי</option>
+          </select>
+        </div>
+        <div class="inbox-row" data-doc="pc3Tax" onclick="selectDocument('pc3Tax')">
+          <div class="inbox-info">
+            <div class="inbox-name">אישור מס רכישה</div>
+            <div class="inbox-code">משכ 707</div>
+          </div>
+          <select class="status-select complete" data-doc="pc3Tax" onclick="event.stopPropagation()" onchange="updateStatus(this)">
             <option value="pending">ממתין לבדיקה</option>
             <option value="returned">חזר לטיפול</option>
             <option value="done" selected>טופל</option>
@@ -7388,22 +7622,6 @@
                   </ul>
                   <button type="button" class="pcr-kpi-link" onclick="openPrecheckReportDetail(event, 'liabilities')">צפייה בהתחייבויות</button>
                 </article>
-                <article class="pcr-kpi">
-                  <p class="pcr-kpi-label">החזר חודשי מבוקש</p>
-                  <p class="pcr-kpi-value">₪6,850</p>
-                  <ul class="pcr-kpi-notes">
-                    <li>הלוואה של ₪1,200,000 ל־25 שנה</li>
-                  </ul>
-                  <button type="button" class="pcr-kpi-link" onclick="openPrecheckReportDetail(event, 'loan')">פרטי ההלוואה</button>
-                </article>
-                <article class="pcr-kpi is-emphasis">
-                  <p class="pcr-kpi-label">יחס החזר</p>
-                  <p class="pcr-kpi-value">37%</p>
-                  <ul class="pcr-kpi-notes">
-                    <li>הכנסה פנויה לאחר ההחזר: ₪9,250</li>
-                  </ul>
-                  <button type="button" class="pcr-kpi-link" onclick="openPrecheckReportDetail(event, 'pti')">צפייה בחישוב יכולת ההחזר</button>
-                </article>
               </div>
             </div>
           </section>
@@ -7867,7 +8085,7 @@
     const title = document.getElementById('docStatusFilterTitle');
     if (!menu || !title) return;
 
-    const isHq = persona === 'hq';
+    const isHq = isHqLikePersona(persona);
     title.textContent = 'סינון לפי';
     const statusTitle = isHq ? 'סטטוס מטה' : 'סטטוס בנקאי';
     const options = isHq ? HQ_FILTER_OPTIONS : BANKER_FILTER_OPTIONS;
@@ -8261,8 +8479,6 @@
     }
     updateDocsSidebarTotalCount();
 
-    const examples = document.getElementById('docsPrecheckBorrowerExamples');
-    if (examples) examples.style.display = locked ? 'none' : '';
   }
 
   function selectPrecheckQuestionnaireCapsule(btn) {
@@ -8924,26 +9140,27 @@
   }
 
   function seedFullCasePrecheckAiNotes() {
-    ['pcId', 'pcTabu', 'pcSalary', 'pcContract'].forEach(seedPrecheckDocAiNotes);
+    ['pc1Id', 'pc1Tabu', 'pc2Salary', 'pc3Credit'].forEach(seedPrecheckDocAiNotes);
     updateInboxRowIndicators();
   }
 
   const PRECHECK_AI_NOTE_EXAMPLES = {
-    pcId: 'פרטי תעודת הזהות תואמים לנתוני הלווה בתיק. לא זוהו חריגות בקריאות הסריקה.',
-    pcBank: 'יתרות החשבון תואמות את ההצהרה בשאלון. מומלץ לוודא שהאישור בתוקף ל־30 הימים האחרונים.',
-    pcTabu: 'זוהו הערות אזהרה בנסח — יש לוודא התאמה לפרטי העסקה לפני המשך הטיפול.',
-    pcContract: 'סכום העסקה ותאריך המסירה תואמים לנתוני התיק. החתימות זוהו בשני הצדדים.',
-    pcSalary: 'גובה ההכנסה החודשית עקבי על פני התקופה שנסרקה. לא נמצאו פערי סכומים חריגים.',
-    pcCredit: 'דוח ריכוז הנתונים תקין. לא זוהו הגבלות או חיווי שליליים הרלוונטיים לתיק.',
-    pcPurchaseTax: 'אישור מס הרכישה תואם לפרטי הנכס בעסקה. הסכום המדווח עקבי עם חוזה הרכישה.'
+    Id: 'פרטי תעודת הזהות תואמים לנתוני הלווה בתיק. לא זוהו חריגות בקריאות הסריקה.',
+    Bank: 'יתרות החשבון תואמות את ההצהרה בשאלון. מומלץ לוודא שהאישור בתוקף ל־30 הימים האחרונים.',
+    Tabu: 'זוהו הערות אזהרה בנסח — יש לוודא התאמה לפרטי העסקה לפני המשך הטיפול.',
+    Contract: 'סכום העסקה ותאריך המסירה תואמים לנתוני התיק. החתימות זוהו בשני הצדדים.',
+    Salary: 'גובה ההכנסה החודשית עקבי על פני התקופה שנסרקה. לא נמצאו פערי סכומים חריגים.',
+    Credit: 'דוח ריכוז הנתונים תקין. לא זוהו הגבלות או חיווי שליליים הרלוונטיים לתיק.',
+    Tax: 'אישור מס הרכישה תואם לפרטי הנכס בעסקה. הסכום המדווח עקבי עם חוזה הרכישה.'
   };
 
   function seedPrecheckDocAiNotes(docId) {
     if (!docId) return;
-    const text = PRECHECK_AI_NOTE_EXAMPLES[docId]
+    const typeKey = (docId.match(/^pc\d(.+)$/) || [])[1] || docId;
+    const noteText = PRECHECK_AI_NOTE_EXAMPLES[typeKey]
       || 'המסמך נסרק בהצלחה. לא נמצאו חריגות משמעותיות בניתוח הראשוני.';
     docAiNotesStore[docId] = [
-      { date: '15/07/2026 11:20', text }
+      { date: '15/07/2026 11:20', text: noteText }
     ];
   }
 
@@ -9843,7 +10060,23 @@
   }
 
   function getCurrentPersona() {
-    return document.body?.dataset?.persona || 'banker';
+    const p = document.body?.dataset?.persona;
+    if (p === 'hq' || p === 'admin') return p;
+    return 'banker';
+  }
+
+  function isHqLikePersona(persona = getCurrentPersona()) {
+    return persona === 'hq' || persona === 'admin';
+  }
+
+  function syncAdminSettingsBtn(persona = getCurrentPersona()) {
+    const btn = document.getElementById('adminSettingsBtn');
+    if (btn) btn.hidden = persona !== 'admin';
+  }
+
+  function openAdminSettings() {
+    try { localStorage.setItem('demoPersona', 'admin'); } catch (_) {}
+    window.location.href = 'admin-settings.html';
   }
 
   function getCurrentDocBankerStatus() {
@@ -9886,7 +10119,7 @@
     const select = row.querySelector('select.status-select');
     const bankerDone = select?.value === 'done';
     const storedHq = docHqStatusStore[docId] || null;
-    const showHqIndicator = bankerDone || storedHq === 'invalid' || getCurrentPersona() === 'hq';
+    const showHqIndicator = bankerDone || storedHq === 'invalid' || isHqLikePersona();
     row.classList.toggle('is-done-with-hq', !!(bankerDone || storedHq === 'invalid'));
 
     if (bankerDone && !storedHq) ensureHqPendingForDoc(docId);
@@ -9901,7 +10134,7 @@
     btn.title = '';
     wrap.dataset.hqStatus = hqStatus;
 
-    const isHqPersona = getCurrentPersona() === 'hq';
+    const isHqPersona = isHqLikePersona();
     const editable = isHqPersona;
     btn.disabled = false;
     btn.setAttribute('aria-disabled', editable ? 'false' : 'true');
@@ -9961,6 +10194,11 @@
       showHqStatusTooltip(icon);
       return;
     }
+    const feedbackBtn = e.target.closest?.('.appraisal-flag-feedback-btn[data-tooltip]');
+    if (feedbackBtn) {
+      showHqStatusTooltip(feedbackBtn);
+      return;
+    }
     const updateWrap = e.target.closest?.('#precheckUpdateReportWrap[data-tooltip]');
     if (updateWrap) {
       const btn = document.getElementById('precheckUpdateReportBtn');
@@ -9979,6 +10217,13 @@
     if (icon) {
       const next = e.relatedTarget;
       if (next && icon.contains(next)) return;
+      hideHqStatusTooltip();
+      return;
+    }
+    const feedbackBtn = e.target.closest?.('.appraisal-flag-feedback-btn[data-tooltip]');
+    if (feedbackBtn) {
+      const next = e.relatedTarget;
+      if (next && feedbackBtn.contains(next)) return;
       hideHqStatusTooltip();
       return;
     }
@@ -10055,7 +10300,7 @@
   function toggleRowHqStatusMenu(e, btn) {
     e.stopPropagation();
     const wrap = btn?.closest('.inbox-hq-status');
-    if (!wrap || getCurrentPersona() !== 'hq') return;
+    if (!wrap || !isHqLikePersona()) return;
     const isOpen = wrap.classList.contains('open');
     closeAllCapsuleMenus();
     if (!isOpen) {
@@ -10334,7 +10579,7 @@
   let bankerStatusSnapshot = null;
 
   function applyPersonaDocumentView(persona) {
-    if (persona === 'hq') {
+    if (isHqLikePersona(persona)) {
       bankerStatusSnapshot = captureBankerStatuses();
       applyAllDocsBankerStatus('done');
       resetAllHqStatusesToPending();
@@ -10408,11 +10653,11 @@
         const rowBankerStatus = row.querySelector('.status-select')?.value || '';
         const rowHqStatus = docId ? (docHqStatusStore[docId] || 'pending') : 'pending';
         const missing = isMissingDocRow(row);
-        const rowStatus = persona === 'hq' ? rowHqStatus : rowBankerStatus;
+        const rowStatus = isHqLikePersona(persona) ? rowHqStatus : rowBankerStatus;
         const matchesSearch = !query || name.includes(query) || code.includes(query);
         // Unuploaded docs are banker-only; HQ receives them only after טופל.
         // New empty cases always show the full missing-doc list for upload.
-        if (persona === 'hq' && missing && !window.__CASE_PAGE_EMPTY__) {
+        if (isHqLikePersona(persona) && missing && !window.__CASE_PAGE_EMPTY__) {
           row.style.display = 'none';
           return;
         }
@@ -10464,13 +10709,24 @@
     id338:    { name: 'דף מידע על ביטוח',              code: 'משכ 338', previewId: 'preview-generic', pages: 1, uploadedAt: '12/07/2026' },
     id341:    { name: 'הסבר זכויות לווה',              previewId: 'preview-generic', pages: 1 },
     id345:    { name: 'פירוט עלויות נלוות',            code: 'משכ 345', previewId: 'preview-generic', pages: 1, uploadedAt: '13/07/2026' },
-    pcId:     { name: 'תעודת זהות',                  code: 'משכ 701', previewId: 'preview-generic', pages: 1, uploadedAt: '20/06/2026' },
-    pcBank:   { name: 'אישור יתרות בנקאי',            code: 'משכ 702', previewId: 'preview-generic', pages: 1, uploadedAt: '20/06/2026' },
-    pcTabu:   { name: 'נסח טאבו',                     code: 'משכ 703', previewId: 'preview-tabu', pages: 1, uploadedAt: '21/06/2026' },
-    pcContract: { name: 'חוזה רכישה חתום',            code: 'משכ 704', previewId: 'preview-contract', pages: 1, uploadedAt: '21/06/2026' },
-    pcSalary: { name: 'אישור משכורת',                 code: 'משכ 705', previewId: 'preview-generic', pages: 1, uploadedAt: '22/06/2026' },
-    pcCredit: { name: 'דוח ריכוז נתונים',             code: 'משכ 706', previewId: 'preview-generic', pages: 1, uploadedAt: '22/06/2026' },
-    pcPurchaseTax: { name: 'אישור מס רכישה',          code: 'משכ 707', previewId: 'preview-generic', pages: 1, uploadedAt: '23/06/2026' }
+    pc1Id: { name: 'תעודת זהות', code: 'משכ 701', previewId: 'preview-generic', pages: 1, uploadedAt: '20/06/2026' },
+    pc1Bank: { name: 'אישור יתרות בנקאי', code: 'משכ 702', previewId: 'preview-generic', pages: 1, uploadedAt: '20/06/2026' },
+    pc1Salary: { name: 'אישור משכורת', code: 'משכ 705', previewId: 'preview-generic', pages: 1, uploadedAt: '22/06/2026' },
+    pc1Credit: { name: 'דוח ריכוז נתונים', code: 'משכ 706', previewId: 'preview-generic', pages: 1, uploadedAt: '22/06/2026' },
+    pc1Tabu: { name: 'נסח טאבו', code: 'משכ 703', previewId: 'preview-tabu', pages: 1, uploadedAt: '21/06/2026' },
+    pc1Tax: { name: 'אישור מס רכישה', code: 'משכ 707', previewId: 'preview-generic', pages: 1, uploadedAt: '23/06/2026' },
+    pc2Id: { name: 'תעודת זהות', code: 'משכ 701', previewId: 'preview-generic', pages: 1, uploadedAt: '20/06/2026' },
+    pc2Bank: { name: 'אישור יתרות בנקאי', code: 'משכ 702', previewId: 'preview-generic', pages: 1, uploadedAt: '20/06/2026' },
+    pc2Salary: { name: 'אישור משכורת', code: 'משכ 705', previewId: 'preview-generic', pages: 1, uploadedAt: '22/06/2026' },
+    pc2Credit: { name: 'דוח ריכוז נתונים', code: 'משכ 706', previewId: 'preview-generic', pages: 1, uploadedAt: '22/06/2026' },
+    pc2Tabu: { name: 'נסח טאבו', code: 'משכ 703', previewId: 'preview-tabu', pages: 1, uploadedAt: '21/06/2026' },
+    pc2Tax: { name: 'אישור מס רכישה', code: 'משכ 707', previewId: 'preview-generic', pages: 1, uploadedAt: '23/06/2026' },
+    pc3Id: { name: 'תעודת זהות', code: 'משכ 701', previewId: 'preview-generic', pages: 1, uploadedAt: '20/06/2026' },
+    pc3Bank: { name: 'אישור יתרות בנקאי', code: 'משכ 702', previewId: 'preview-generic', pages: 1, uploadedAt: '20/06/2026' },
+    pc3Salary: { name: 'אישור משכורת', code: 'משכ 705', previewId: 'preview-generic', pages: 1, uploadedAt: '22/06/2026' },
+    pc3Credit: { name: 'דוח ריכוז נתונים', code: 'משכ 706', previewId: 'preview-generic', pages: 1, uploadedAt: '22/06/2026' },
+    pc3Tabu: { name: 'נסח טאבו', code: 'משכ 703', previewId: 'preview-tabu', pages: 1, uploadedAt: '21/06/2026' },
+    pc3Tax: { name: 'אישור מס רכישה', code: 'משכ 707', previewId: 'preview-generic', pages: 1, uploadedAt: '23/06/2026' }
   };
 
   let previewCurrentDocId = 'poa';
@@ -10748,6 +11004,35 @@
     badge.textContent = count;
     badge.style.display = count > 0 ? '' : 'none';
     updateInboxRowIndicators();
+  }
+
+  function setAppraisalFlagFeedback(e, value) {
+    e?.stopPropagation?.();
+    hideHqStatusTooltip();
+    const card = e?.currentTarget?.closest?.('.appraisal-flag');
+    if (!card || (value !== 'up' && value !== 'down')) return;
+    const buttons = [...card.querySelectorAll('.appraisal-flag-feedback-btn')];
+    const clicked = e.currentTarget;
+    const wasSelected = clicked.classList.contains('is-selected');
+    buttons.forEach((btn) => btn.classList.remove('is-selected'));
+    if (!wasSelected) clicked.classList.add('is-selected');
+    card.classList.toggle('has-feedback', !!card.querySelector('.appraisal-flag-feedback-btn.is-selected'));
+  }
+
+  function submitAppraisalDetailedFeedback() {
+    const textarea = document.getElementById('appraisalDetailedFeedbackText');
+    const text = (textarea?.value || '').trim();
+    if (!text) {
+      textarea?.focus();
+      return;
+    }
+    const submit = document.getElementById('appraisalDetailedFeedbackSubmit');
+    const success = document.getElementById('appraisalDetailedFeedbackSuccess');
+    if (submit) submit.disabled = true;
+    if (success) {
+      success.textContent = 'הפידבק נשלח בהצלחה.';
+      success.classList.add('is-visible');
+    }
   }
 
   function renderDocAiNotes() {
@@ -11082,18 +11367,21 @@
   window.addEventListener('resize', closePreviewHqStatusMenu);
 
   function setPersona(persona) {
-    const p = (persona === 'hq') ? 'hq' : 'banker';
-    const wasHq = getCurrentPersona() === 'hq';
+    const p = (persona === 'hq' || persona === 'admin') ? persona : 'banker';
+    const wasHqLike = isHqLikePersona();
     localStorage.setItem('demoPersona', p);
     document.body.dataset.persona = p;
     const bankerBtn = document.getElementById('personaBankerBtn');
     const hqBtn = document.getElementById('personaHqBtn');
+    const adminBtn = document.getElementById('personaAdminBtn');
     if (bankerBtn) bankerBtn.setAttribute('aria-pressed', String(p === 'banker'));
     if (hqBtn) hqBtn.setAttribute('aria-pressed', String(p === 'hq'));
+    if (adminBtn) adminBtn.setAttribute('aria-pressed', String(p === 'admin'));
+    syncAdminSettingsBtn(p);
 
-    if (p === 'hq' && !wasHq) {
+    if (isHqLikePersona(p) && !wasHqLike) {
       applyPersonaDocumentView('hq');
-    } else if (p === 'banker' && wasHq) {
+    } else if (!isHqLikePersona(p) && wasHqLike) {
       applyPersonaDocumentView('banker');
     } else {
       renderPreviewHqStatus();

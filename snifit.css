@@ -73,9 +73,8 @@ body {
   align-items: center;
 }
 .header-logo-img {
-  height: 32px;
+  height: 30px;
   width: auto;
-  min-width: 120px;
   display: block;
 }
 .header-user { display: flex; align-items: center; gap: 12px; font-size: 13px; opacity: 0.9; }
@@ -87,7 +86,7 @@ body {
   color: var(--navy); font-weight: 700; font-size: 12px;
 }
 
-/* ── Persona toggle (banker / HQ) ── */
+/* ── Persona toggle (banker / HQ / admin) ── */
 .persona-toggle {
   display: inline-flex;
   align-items: center;
@@ -125,6 +124,32 @@ body {
 .persona-toggle-btn[aria-pressed="true"] {
   background: rgba(255,255,255,0.22);
   opacity: 1;
+}
+.admin-settings-btn {
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 999px;
+  background: rgba(255,255,255,0.10);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+  transition: background 0.12s, border-color 0.12s;
+}
+.admin-settings-btn[hidden] {
+  display: none !important;
+}
+.admin-settings-btn:hover {
+  background: rgba(255,255,255,0.18);
+  border-color: rgba(255,255,255,0.28);
+}
+.admin-settings-btn svg {
+  width: 16px;
+  height: 16px;
 }
 
 /* ── BREADCRUMB ── */

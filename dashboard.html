@@ -2012,13 +2012,17 @@
 <body>
 
 <header class="header">
-  <div class="header-logo"><img src="logo-habeinleumi.svg" alt="הבינלאומי — משקיעים בך" class="header-logo-img"></div>
+  <div class="header-logo"><img src="logo-mashkanta-better.png" alt="משכנתה BETTER" class="header-logo-img"></div>
   <div class="header-user">
+    <button type="button" class="admin-settings-btn" id="adminSettingsBtn" hidden aria-label="הגדרות אדמין" title="הגדרות" onclick="openAdminSettings()">
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6.7 1.85h2.6l.35 1.45a4.7 4.7 0 0 1 1.15.66l1.45-.45 1.3 2.25-1.1 1a4.8 4.8 0 0 1 0 1.32l1.1 1-1.3 2.25-1.45-.45a4.7 4.7 0 0 1-1.15.66l-.35 1.45H6.7l-.35-1.45a4.7 4.7 0 0 1-1.15-.66l-1.45.45-1.3-2.25 1.1-1a4.8 4.8 0 0 1 0-1.32l-1.1-1 1.3-2.25 1.45.45a4.7 4.7 0 0 1 1.15-.66L6.7 1.85Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><circle cx="8" cy="8" r="1.85" stroke="currentColor" stroke-width="1.25"/></svg>
+    </button>
     <div class="persona-toggle" id="personaToggle" aria-label="בחירת פרסונה">
       <span class="persona-toggle-label">פרסונה:</span>
       <span class="persona-toggle-seg" role="group" aria-label="פרסונה">
         <button type="button" class="persona-toggle-btn" id="personaBankerBtn" aria-pressed="true" onclick="setPersona('banker')">בנקאי</button>
         <button type="button" class="persona-toggle-btn" id="personaHqBtn" aria-pressed="false" onclick="setPersona('hq')">מטה</button>
+        <button type="button" class="persona-toggle-btn" id="personaAdminBtn" aria-pressed="false" onclick="setPersona('admin')">אדמין</button>
       </span>
     </div>
     <span>שלום, דנה לוי</span>
@@ -2792,11 +2796,27 @@
   let selectedOverview = null;
 
   function getCurrentPersona() {
-    return document.body.dataset.persona === 'hq' ? 'hq' : 'banker';
+    const p = document.body.dataset.persona;
+    if (p === 'hq' || p === 'admin') return p;
+    return 'banker';
+  }
+
+  function isHqLikePersona(persona = getCurrentPersona()) {
+    return persona === 'hq' || persona === 'admin';
+  }
+
+  function syncAdminSettingsBtn(persona = getCurrentPersona()) {
+    const btn = document.getElementById('adminSettingsBtn');
+    if (btn) btn.hidden = persona !== 'admin';
+  }
+
+  function openAdminSettings() {
+    try { localStorage.setItem('demoPersona', 'admin'); } catch (_) {}
+    window.location.href = 'admin-settings.html';
   }
 
   function syncDashboardOverviewUi() {
-    const isHq = getCurrentPersona() === 'hq';
+    const isHq = isHqLikePersona();
     const bankerStats = document.getElementById('statsRowBanker');
     const hqStats = document.getElementById('statsRowHq');
     if (bankerStats) bankerStats.hidden = isHq;
@@ -2817,7 +2837,7 @@
   }
 
   function selectOverviewCard(card, opts = {}) {
-    if (!card || getCurrentPersona() !== 'hq') return;
+    if (!card || !isHqLikePersona()) return;
     const overview = card.dataset.overview || null;
     const row = card.closest('.stats-row');
     const wasSelected = !opts.force && card.classList.contains('is-selected');
@@ -2847,14 +2867,17 @@
   }
 
   function setPersona(persona) {
-    const p = persona === 'hq' ? 'hq' : 'banker';
+    const p = (persona === 'hq' || persona === 'admin') ? persona : 'banker';
     try { localStorage.setItem('demoPersona', p); } catch (_) {}
     document.body.dataset.persona = p;
     const bankerBtn = document.getElementById('personaBankerBtn');
     const hqBtn = document.getElementById('personaHqBtn');
+    const adminBtn = document.getElementById('personaAdminBtn');
     if (bankerBtn) bankerBtn.setAttribute('aria-pressed', String(p === 'banker'));
     if (hqBtn) hqBtn.setAttribute('aria-pressed', String(p === 'hq'));
-    syncDashboardDocumentStatuses(p);
+    if (adminBtn) adminBtn.setAttribute('aria-pressed', String(p === 'admin'));
+    syncAdminSettingsBtn(p);
+    syncDashboardDocumentStatuses(isHqLikePersona(p) ? 'hq' : 'banker');
     syncDashboardOverviewUi();
     applyDashboardFilters();
   }

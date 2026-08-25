@@ -1,0 +1,1855 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>הגדרות אדמין — בנק הבינלאומי</title>
+  <link rel="stylesheet" href="snifit.css">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      background: var(--bg);
+    }
+    .admin-settings-page {
+      flex: 1;
+      min-height: 0;
+      overflow: auto;
+      padding: 28px 32px 48px;
+    }
+    .admin-settings-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .admin-settings-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--navy);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .admin-settings-back:hover {
+      text-decoration: underline;
+    }
+    .admin-settings-hero {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .admin-settings-hero-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--navy-50);
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .admin-settings-hero-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+    .admin-settings-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .admin-main-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    @media (max-width: 820px) {
+      .admin-main-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+    .admin-main-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      text-align: right;
+      border: 1.5px solid #D5DAE3;
+      background: #fff;
+      color: var(--navy);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.12s, background 0.12s, box-shadow 0.12s;
+    }
+    .admin-main-tab:hover {
+      border-color: #B8C0D0;
+    }
+    .admin-main-tab.is-active {
+      border-color: var(--navy);
+      background: var(--navy-50);
+      box-shadow: inset 0 0 0 1px var(--navy);
+    }
+    .admin-main-tab-title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .admin-main-tab-meta {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+    .admin-main-tab.is-active .admin-main-tab-meta {
+      color: var(--navy);
+      opacity: 0.75;
+    }
+
+    .admin-tab-panel[hidden] {
+      display: none !important;
+    }
+    .admin-panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .admin-panel-header {
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .admin-panel-title {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .admin-panel-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .admin-panel-section + .admin-panel-section {
+      border-top: 1px solid var(--border-light);
+    }
+    .admin-panel-section-title {
+      margin: 0;
+      padding: 14px 18px 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .admin-field-list {
+      list-style: none;
+      margin: 0;
+      padding: 0 8px 10px;
+    }
+    .admin-field-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 10px;
+      border-radius: 10px;
+    }
+    .admin-field-row:hover {
+      background: #F7F8FA;
+    }
+    .admin-field-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .admin-field-name-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .admin-field-name {
+      font-size: 14px;
+      font-weight: 650;
+      color: var(--text-body);
+      line-height: 1.35;
+    }
+    .admin-field-edit-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--navy);
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.12s, background 0.12s;
+      flex-shrink: 0;
+    }
+    .admin-field-row:hover .admin-field-edit-btn,
+    .admin-field-row:focus-within .admin-field-edit-btn,
+    .admin-field-edit-btn:focus-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .admin-field-edit-btn:hover {
+      background: var(--navy-50);
+    }
+    .admin-field-edit-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+    .admin-field-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+    .admin-field-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .admin-field-required-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .admin-switch {
+      position: relative;
+      width: 42px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .admin-switch input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      margin: 0;
+      cursor: pointer;
+      z-index: 1;
+    }
+    .admin-switch-track {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: #C9CFDA;
+      transition: background 0.15s;
+    }
+    .admin-switch-thumb {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.2);
+      transition: transform 0.15s;
+    }
+    .admin-switch input:checked + .admin-switch-track {
+      background: var(--navy);
+    }
+    .admin-switch input:checked + .admin-switch-track .admin-switch-thumb {
+      transform: translateX(-18px);
+    }
+    .admin-switch input:focus-visible + .admin-switch-track {
+      outline: 2px solid var(--navy);
+      outline-offset: 2px;
+    }
+    .admin-empty-panel {
+      padding: 42px 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* Field edit modal */
+    .admin-field-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .admin-field-modal.open {
+      display: flex;
+    }
+    .admin-field-modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+    }
+    .admin-field-modal-card {
+      position: relative;
+      z-index: 1;
+      width: min(520px, 100%);
+      max-height: min(88vh, 720px);
+      overflow: auto;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 18px 48px rgba(15, 23, 42, 0.22);
+      padding: 22px 22px 18px;
+    }
+    .admin-field-modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+    .admin-field-modal-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+    .admin-field-modal-close {
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .admin-field-modal-close:hover {
+      background: #F3F4F6;
+      color: var(--navy);
+    }
+    .admin-field-modal-sub {
+      margin: 0 0 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .admin-field-modal-label {
+      display: block;
+      margin: 0 0 8px;
+      font-size: 13px;
+      font-weight: 650;
+      color: var(--text-body);
+    }
+    .admin-type-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .admin-type-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 12px;
+      border: 1.5px solid #D5DAE3;
+      border-radius: 10px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-body);
+      transition: border-color 0.12s, background 0.12s, color 0.12s;
+    }
+    .admin-type-option:hover {
+      border-color: #B8C0D0;
+    }
+    .admin-type-option.is-selected {
+      border-color: var(--navy);
+      background: var(--navy-50);
+      color: var(--navy);
+    }
+    .admin-type-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .admin-options-block[hidden] {
+      display: none !important;
+    }
+    .admin-options-list {
+      list-style: none;
+      margin: 0 0 10px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .admin-option-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .admin-option-row .form-input {
+      flex: 1;
+      min-width: 0;
+    }
+    .admin-option-remove {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      background: #fff;
+      color: #9CA3AF;
+      cursor: pointer;
+      font-size: 18px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .admin-option-remove:hover {
+      color: #B42318;
+      border-color: #F3C4C0;
+      background: #FFF5F5;
+    }
+    .admin-add-option-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px dashed #C5CBD8;
+      background: #FAFBFC;
+      color: var(--navy);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 650;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .admin-add-option-btn:hover {
+      background: var(--navy-50);
+      border-color: var(--navy);
+    }
+    .admin-field-modal-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-light);
+    }
+    .admin-field-modal-actions-end {
+      display: flex;
+      gap: 10px;
+      margin-inline-start: auto;
+    }
+    .admin-field-modal-actions .btn-secondary {
+      border: 1px solid #D5DAE3;
+      background: #fff;
+      color: var(--navy);
+      border-radius: 8px;
+      padding: 9px 16px;
+      font-size: 13.5px;
+      font-weight: 650;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .admin-field-modal-actions .btn-secondary:hover {
+      background: #F7F8FA;
+    }
+    .admin-field-modal-actions .btn-primary {
+      border: none;
+      border-radius: 8px;
+      padding: 9px 16px;
+      font-size: 13.5px;
+      font-weight: 650;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .admin-field-modal-actions .btn-danger {
+      border: 1px solid #F3C4C0;
+      background: #FFF5F5;
+      color: #B42318;
+      border-radius: 8px;
+      padding: 9px 16px;
+      font-size: 13.5px;
+      font-weight: 650;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .admin-field-modal-actions .btn-danger:hover {
+      background: #FEECEC;
+      border-color: #E8A09A;
+    }
+    .admin-field-modal-actions .btn-danger[hidden] {
+      display: none !important;
+    }
+    .admin-add-field-wrap {
+      padding: 4px 18px 16px;
+    }
+    .admin-add-field-btn {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1.5px dashed #C5CBD8;
+      background: #FAFBFC;
+      color: var(--navy);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      font-weight: 650;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .admin-add-field-btn:hover {
+      background: var(--navy-50);
+      border-color: var(--navy);
+    }
+
+    /* Documents & conditions */
+    .admin-docs-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 18px 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .admin-docs-header-text {
+      min-width: 0;
+    }
+    .admin-docs-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border-light);
+      background: #FAFBFC;
+    }
+    .admin-docs-search {
+      position: relative;
+      flex: 1 1 220px;
+      min-width: 180px;
+    }
+    .admin-docs-search-icon {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-faint);
+      pointer-events: none;
+      display: inline-flex;
+    }
+    .admin-docs-search-icon svg {
+      width: 15px;
+      height: 15px;
+    }
+    .admin-docs-search input {
+      width: 100%;
+      box-sizing: border-box;
+      border: 1px solid #D5DAE3;
+      border-radius: 9px;
+      padding: 9px 36px 9px 12px;
+      font-size: 13.5px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text-body);
+    }
+    .admin-docs-search input:focus {
+      outline: none;
+      border-color: var(--navy);
+    }
+    .admin-docs-filter {
+      border: 1px solid #D5DAE3;
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text-body);
+      min-width: 140px;
+    }
+    .admin-docs-count {
+      margin-inline-start: auto;
+      font-size: 12.5px;
+      font-weight: 650;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .admin-docs-add-btn {
+      border: none;
+      border-radius: 9px;
+      padding: 9px 14px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 650;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .admin-docs-add-btn:hover {
+      filter: brightness(1.05);
+    }
+    .admin-docs-list {
+      list-style: none;
+      margin: 0;
+      padding: 12px 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .admin-doc-item {
+      border: 1px solid #D7DCE6;
+      border-radius: 14px;
+      background: #fff;
+      overflow: hidden;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    .admin-doc-item:hover {
+      border-color: #C2CAD8;
+      background: #FCFCFD;
+    }
+    .admin-doc-item.is-open {
+      border-color: var(--navy);
+      background: #fff;
+      box-shadow: 0 0 0 1px var(--navy), 0 8px 22px rgba(20, 40, 90, 0.06);
+    }
+    .admin-doc-item.is-dragging {
+      opacity: 0.55;
+    }
+    .admin-doc-item.is-drag-over {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.18);
+    }
+    .admin-doc-summary {
+      display: grid;
+      grid-template-columns: 32px 68px minmax(0, 1fr) 34px;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 14px;
+      min-height: 64px;
+      box-sizing: border-box;
+      cursor: pointer;
+      user-select: none;
+    }
+    @media (max-width: 820px) {
+      .admin-doc-summary {
+        grid-template-columns: 28px 56px minmax(0, 1fr) 30px;
+        padding: 14px 12px;
+        gap: 10px;
+      }
+    }
+    .admin-doc-drag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: #9AA3B5;
+      cursor: grab;
+      padding: 0;
+    }
+    .admin-doc-drag:active {
+      cursor: grabbing;
+    }
+    .admin-doc-drag:hover {
+      background: #EEF1F6;
+      color: var(--navy);
+    }
+    .admin-doc-drag svg {
+      width: 15px;
+      height: 15px;
+    }
+    .admin-doc-order-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .admin-doc-order-hash {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .admin-doc-order-input {
+      width: 44px;
+      box-sizing: border-box;
+      border: 1px solid #D5DAE3;
+      border-radius: 8px;
+      padding: 7px 4px;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 700;
+      font-family: inherit;
+      color: var(--navy);
+      background: #fff;
+    }
+    .admin-doc-order-input:focus {
+      outline: none;
+      border-color: var(--navy);
+    }
+    .admin-doc-summary-main {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+    }
+    .admin-doc-summary-name {
+      min-width: 0;
+      font-size: 15px;
+      font-weight: 650;
+      color: var(--text-body);
+      line-height: 1.35;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .admin-doc-summary-cat {
+      display: inline-flex;
+      align-items: center;
+      max-width: 100%;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #F1F3F7;
+      border: 1px solid #E3E7EF;
+      font-size: 12px;
+      font-weight: 600;
+      color: #5B6578;
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .admin-doc-item.is-open .admin-doc-summary-cat {
+      background: var(--navy-50);
+      border-color: #D5DCF0;
+      color: var(--navy);
+    }
+    .admin-doc-chevron {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      color: #8B93A7;
+      transition: transform 0.22s ease, background 0.15s ease, color 0.15s ease;
+      flex-shrink: 0;
+      justify-self: end;
+    }
+    .admin-doc-chevron svg {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.22s ease;
+    }
+    .admin-doc-summary:hover .admin-doc-chevron {
+      background: #EEF1F6;
+      color: var(--navy);
+    }
+    .admin-doc-item.is-open .admin-doc-chevron {
+      color: var(--navy);
+      background: var(--navy-50);
+    }
+    .admin-doc-item.is-open .admin-doc-chevron svg {
+      transform: rotate(180deg);
+    }
+    .admin-doc-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease;
+      border-top: 1px solid transparent;
+    }
+    .admin-doc-item.is-open .admin-doc-body {
+      grid-template-rows: 1fr;
+      border-top-color: var(--border-light);
+    }
+    .admin-doc-body-inner {
+      overflow: hidden;
+      min-height: 0;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .admin-doc-item.is-open .admin-doc-body-inner {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .admin-doc-body-content {
+      padding: 4px 16px 18px;
+    }
+    .admin-doc-edit-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) 140px 150px 90px 36px;
+      gap: 8px;
+      align-items: center;
+      padding: 14px 0 12px;
+    }
+    @media (max-width: 900px) {
+      .admin-doc-edit-row {
+        grid-template-columns: 1fr 1fr;
+      }
+      .admin-doc-edit-row .admin-doc-name-input {
+        grid-column: 1 / -1;
+      }
+    }
+    .admin-doc-name-input,
+    .admin-doc-select,
+    .admin-doc-context-input {
+      width: 100%;
+      box-sizing: border-box;
+      border: 1px solid #D5DAE3;
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-size: 13px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text-body);
+    }
+    .admin-doc-name-input:focus,
+    .admin-doc-select:focus,
+    .admin-doc-context-input:focus,
+    .admin-doc-textarea:focus {
+      outline: none;
+      border-color: var(--navy);
+    }
+    .admin-doc-delete-btn {
+      width: 36px;
+      height: 36px;
+      border: 1px solid #F3C4C0;
+      border-radius: 8px;
+      background: #FFF5F5;
+      color: #B42318;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .admin-doc-delete-btn:hover {
+      background: #FEECEC;
+    }
+    .admin-doc-delete-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+    .admin-doc-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .admin-doc-field label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+      font-size: 13px;
+      font-weight: 650;
+      color: var(--text-body);
+    }
+    .admin-doc-field-ai-icon {
+      width: 14px;
+      height: 14px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .admin-doc-textarea {
+      width: 100%;
+      box-sizing: border-box;
+      min-height: 72px;
+      resize: vertical;
+      border: 1px solid #D5DAE3;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-family: inherit;
+      line-height: 1.45;
+      color: var(--text-body);
+      background: #fff;
+    }
+    .admin-docs-empty {
+      padding: 36px 18px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body data-persona="admin">
+
+<header class="header">
+  <div class="header-logo"><img src="logo-mashkanta-better.png" alt="משכנתה BETTER" class="header-logo-img"></div>
+  <div class="header-user">
+    <button type="button" class="admin-settings-btn" id="adminSettingsBtn" aria-label="הגדרות אדמין" title="הגדרות" aria-current="page">
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6.7 1.85h2.6l.35 1.45a4.7 4.7 0 0 1 1.15.66l1.45-.45 1.3 2.25-1.1 1a4.8 4.8 0 0 1 0 1.32l1.1 1-1.3 2.25-1.45-.45a4.7 4.7 0 0 1-1.15.66l-.35 1.45H6.7l-.35-1.45a4.7 4.7 0 0 1-1.15-.66l-1.45.45-1.3-2.25 1.1-1a4.8 4.8 0 0 1 0-1.32l-1.1-1 1.3-2.25 1.45.45a4.7 4.7 0 0 1 1.15-.66L6.7 1.85Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><circle cx="8" cy="8" r="1.85" stroke="currentColor" stroke-width="1.25"/></svg>
+    </button>
+    <div class="persona-toggle" id="personaToggle" aria-label="בחירת פרסונה">
+      <span class="persona-toggle-label">פרסונה:</span>
+      <span class="persona-toggle-seg" role="group" aria-label="פרסונה">
+        <button type="button" class="persona-toggle-btn" id="personaBankerBtn" aria-pressed="false" onclick="setPersona('banker')">בנקאי</button>
+        <button type="button" class="persona-toggle-btn" id="personaHqBtn" aria-pressed="false" onclick="setPersona('hq')">מטה</button>
+        <button type="button" class="persona-toggle-btn" id="personaAdminBtn" aria-pressed="true" onclick="setPersona('admin')">אדמין</button>
+      </span>
+    </div>
+    <span>שלום, דנה לוי</span>
+    <div class="avatar">ד</div>
+  </div>
+</header>
+
+<main class="admin-settings-page">
+  <div class="admin-settings-wrap">
+    <a class="admin-settings-back" href="dashboard.html">→ חזרה לרשימת התיקים</a>
+    <div class="admin-settings-hero">
+      <div class="admin-settings-hero-icon" aria-hidden="true">
+        <svg viewBox="0 0 16 16" fill="none"><path d="M6.7 1.85h2.6l.35 1.45a4.7 4.7 0 0 1 1.15.66l1.45-.45 1.3 2.25-1.1 1a4.8 4.8 0 0 1 0 1.32l1.1 1-1.3 2.25-1.45-.45a4.7 4.7 0 0 1-1.15.66l-.35 1.45H6.7l-.35-1.45a4.7 4.7 0 0 1-1.15-.66l-1.45.45-1.3-2.25 1.1-1a4.8 4.8 0 0 1 0-1.32l-1.1-1 1.3-2.25 1.45.45a4.7 4.7 0 0 1 1.15-.66L6.7 1.85Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><circle cx="8" cy="8" r="1.85" stroke="currentColor" stroke-width="1.25"/></svg>
+      </div>
+      <h1 class="admin-settings-title">הגדרות אדמין</h1>
+    </div>
+
+    <div class="admin-main-tabs" role="tablist" aria-label="אזורי הגדרות">
+      <button type="button" class="admin-main-tab is-active" role="tab" id="adminTabDeal" aria-selected="true" aria-controls="adminPanelDeal" data-admin-tab="deal" onclick="switchAdminTab('deal')">
+        <span class="admin-main-tab-title">פרטי עסקה</span>
+        <span class="admin-main-tab-meta" id="adminTabDealMeta">הקשר עסקה - 7</span>
+      </button>
+      <button type="button" class="admin-main-tab" role="tab" id="adminTabQuestionnaire" aria-selected="false" aria-controls="adminPanelQuestionnaire" data-admin-tab="questionnaire" onclick="switchAdminTab('questionnaire')">
+        <span class="admin-main-tab-title">שאלון</span>
+        <span class="admin-main-tab-meta" id="adminTabQuestionnaireMeta">שאלון - 15</span>
+      </button>
+      <button type="button" class="admin-main-tab" role="tab" id="adminTabDocs" aria-selected="false" aria-controls="adminPanelDocs" data-admin-tab="docs" onclick="switchAdminTab('docs')">
+        <span class="admin-main-tab-title">מסמכים ותנאים</span>
+        <span class="admin-main-tab-meta" id="adminTabDocsMeta">מסמכים ותנאים - 160</span>
+      </button>
+    </div>
+
+    <section class="admin-tab-panel" id="adminPanelDeal" role="tabpanel" aria-labelledby="adminTabDeal">
+      <div class="admin-panel-card">
+        <div class="admin-panel-header">
+          <h2 class="admin-panel-title">שדות פרטי עסקה</h2>
+          <p class="admin-panel-desc">קבעו אילו שדות יופיעו כחובה בשלב פרטי העסקה בפתיחת תיק חדש.</p>
+        </div>
+        <ul class="admin-field-list" id="adminDealFields"></ul>
+        <div class="admin-add-field-wrap">
+          <button type="button" class="admin-add-field-btn" onclick="openNewFieldEditor('deal')">+ הוספת שדה</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-tab-panel" id="adminPanelQuestionnaire" role="tabpanel" aria-labelledby="adminTabQuestionnaire" hidden>
+      <div class="admin-panel-card">
+        <div class="admin-panel-header">
+          <h2 class="admin-panel-title">שדות שאלונים</h2>
+          <p class="admin-panel-desc">קבעו אילו שאלות יופיעו כחובה בשאלון לביצוע ובשאלון בדיקת קדם.</p>
+        </div>
+        <div class="admin-panel-section">
+          <h3 class="admin-panel-section-title">שאלון לביצוע</h3>
+          <ul class="admin-field-list" id="adminExecutionFields"></ul>
+          <div class="admin-add-field-wrap">
+            <button type="button" class="admin-add-field-btn" onclick="openNewFieldEditor('execution')">+ הוספת שדה</button>
+          </div>
+        </div>
+        <div class="admin-panel-section">
+          <h3 class="admin-panel-section-title">שאלון בדיקת קדם</h3>
+          <ul class="admin-field-list" id="adminPrecheckFields"></ul>
+          <div class="admin-add-field-wrap">
+            <button type="button" class="admin-add-field-btn" onclick="openNewFieldEditor('precheck')">+ הוספת שדה</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-tab-panel" id="adminPanelDocs" role="tabpanel" aria-labelledby="adminTabDocs" hidden>
+      <div class="admin-panel-card">
+        <div class="admin-docs-header">
+          <div class="admin-docs-header-text">
+            <h2 class="admin-panel-title">מסמכים והתנאים שלהם</h2>
+            <p class="admin-panel-desc">לכל מסמך – מתי הוא נדרש מהלקוח. כל קבוצת תנאים היא חלופה (מספיק שאחת מתקיימת)</p>
+          </div>
+          <button type="button" class="admin-docs-add-btn" onclick="addAdminDocument()">+ מסמך</button>
+        </div>
+        <div class="admin-docs-toolbar">
+          <div class="admin-docs-search">
+            <span class="admin-docs-search-icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.25" stroke="currentColor" stroke-width="1.4"/><path d="M10.2 10.2 13.5 13.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </span>
+            <input type="search" id="adminDocsSearch" placeholder="חיפוש מסמך או משכ..." oninput="renderAdminDocs()" aria-label="חיפוש מסמך">
+          </div>
+          <select class="admin-docs-filter" id="adminDocsCategoryFilter" onchange="renderAdminDocs()" aria-label="סינון לפי קטגוריה">
+            <option value="">כל הקטגוריות</option>
+          </select>
+          <select class="admin-docs-filter" id="adminDocsSignatureFilter" onchange="renderAdminDocs()" aria-label="סינון לפי סוג טיפול">
+            <option value="">כל סוגי הטיפול</option>
+          </select>
+          <span class="admin-docs-count" id="adminDocsCount">0/0 מספר כלל</span>
+        </div>
+        <ul class="admin-docs-list" id="adminDocsList"></ul>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="admin-field-modal" id="adminFieldModal" aria-hidden="true">
+  <div class="admin-field-modal-backdrop" onclick="closeFieldEditor()"></div>
+  <div class="admin-field-modal-card" role="dialog" aria-modal="true" aria-labelledby="adminFieldModalTitle">
+    <div class="admin-field-modal-header">
+      <h2 class="admin-field-modal-title" id="adminFieldModalTitle">עריכת שדה</h2>
+      <button type="button" class="admin-field-modal-close" onclick="closeFieldEditor()" aria-label="סגירה">×</button>
+    </div>
+    <p class="admin-field-modal-sub" id="adminFieldModalSub">בחרו את סוג השדה והגדירו אפשרויות במידת הצורך.</p>
+
+    <label class="admin-field-modal-label" for="adminFieldNameInput">שם השדה</label>
+    <input type="text" class="form-input" id="adminFieldNameInput" style="margin-bottom: 16px;">
+
+    <span class="admin-field-modal-label">סוג אינפוט</span>
+    <div class="admin-type-grid" role="radiogroup" aria-label="סוג אינפוט">
+      <label class="admin-type-option" data-type="text">
+        <input type="radio" name="adminFieldType" value="text" onchange="onFieldTypeChange()">
+        <span>טקסטואלי</span>
+      </label>
+      <label class="admin-type-option" data-type="number">
+        <input type="radio" name="adminFieldType" value="number" onchange="onFieldTypeChange()">
+        <span>מספרי</span>
+      </label>
+      <label class="admin-type-option" data-type="single">
+        <input type="radio" name="adminFieldType" value="single" onchange="onFieldTypeChange()">
+        <span>בחירה יחידה</span>
+      </label>
+      <label class="admin-type-option" data-type="multi">
+        <input type="radio" name="adminFieldType" value="multi" onchange="onFieldTypeChange()">
+        <span>בחירה מרובה</span>
+      </label>
+    </div>
+
+    <div class="admin-options-block" id="adminOptionsBlock" hidden>
+      <span class="admin-field-modal-label">אפשרויות בחירה</span>
+      <ul class="admin-options-list" id="adminOptionsList"></ul>
+      <button type="button" class="admin-add-option-btn" onclick="addFieldOption()">+ הוספת אפשרות</button>
+    </div>
+
+    <div class="admin-field-modal-actions">
+      <button type="button" class="btn-danger" id="adminFieldDeleteBtn" onclick="deleteFieldFromEditor()" hidden>מחיקת שדה</button>
+      <div class="admin-field-modal-actions-end">
+        <button type="button" class="btn-secondary" onclick="closeFieldEditor()">ביטול</button>
+        <button type="button" class="btn-primary" onclick="saveFieldEditor()">שמירה</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const ADMIN_SETTINGS_KEY = 'demoAdminFieldSettings';
+
+  const INPUT_TYPE_LABELS = {
+    text: 'טקסטואלי',
+    number: 'מספרי',
+    single: 'בחירה יחידה',
+    multi: 'בחירה מרובה'
+  };
+
+  const EDIT_ICON = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M11.2 2.35a1.35 1.35 0 0 1 1.9 1.9L5.55 11.8 2.5 12.5l.7-3.05 7-7.1Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M9.85 3.7 11.85 5.7" stroke="currentColor" stroke-width="1.3"/></svg>';
+
+  const FIELD_DEFAULTS = {
+    clientId: { name: 'תעודת זהות', type: 'number', options: [] },
+    fullName: { name: 'שם מלא', type: 'text', options: [] },
+    phone: { name: 'טלפון', type: 'text', options: [] },
+    email: { name: 'דואר אלקטרוני', type: 'text', options: [] },
+    dealType: { name: 'סוג עסקה', type: 'single', options: ['רכישה', 'מחזור', 'שיפוץ', 'בנייה'] },
+    collateralType: { name: 'סוג בטוחה', type: 'single', options: ['משכנתא', 'שעבוד נוסף', 'ערבות בנקאית'] },
+    propertyLocation: { name: 'מקום רישום הנכס', type: 'text', options: [] },
+    employmentProfile: { name: 'פרופיל תעסוקתי', type: 'single', options: ['שכיר', 'עצמאי', 'בעל שליטה', 'אחר'] },
+
+    execTrack: { name: 'האם הלקוח מעוניין במסלול קבוע או משתנה?', type: 'single', options: ['קבוע', 'משתנה', 'משולב'] },
+    execDigitalSign: { name: 'האם נדרשת חתימה דיגיטלית של הלקוח?', type: 'single', options: ['כן', 'לא'] },
+    execExtraDocs: { name: 'האם יש מסמכים נוספים שיש להכין למסירה?', type: 'single', options: ['כן', 'לא'] },
+    execDeliveryPref: { name: 'מהי העדפת המסירה ללקוח?', type: 'single', options: ['סניף', 'דיגיטלי', 'שליח'] },
+    execInsurance: { name: 'האם נדרש ביטוח חיים / מבנה?', type: 'multi', options: ['ביטוח חיים', 'ביטוח מבנה', 'לא נדרש'] },
+    execPowerOfAttorney: { name: 'האם ייפוי כוח יופק כחלק מהביצוע?', type: 'single', options: ['כן', 'לא'] },
+    execMeeting: { name: 'האם נקבע מועד לפגישת חתימות?', type: 'single', options: ['כן', 'לא', 'טרם נקבע'] },
+
+    pcSingleHome: { name: 'האם מדובר בדירת מגורים יחידה של הלווה?', type: 'single', options: ['כן', 'לא'] },
+    pcExistingLien: { name: 'האם קיים שעבוד / משכון קיים על הנכס?', type: 'single', options: ['כן', 'לא'] },
+    pcEquitySource: { name: 'מהו מקור ההון העצמי לעסקה?', type: 'multi', options: ['חסכונות', 'מתנה', 'מכירת נכס', 'אחר'] },
+    pcGuarantors: { name: 'האם יש ערבים לעסקה?', type: 'single', options: ['כן', 'לא'] },
+    pcIncomeProof: { name: 'האם צורפו אסמכתאות להכנסה לחודשים האחרונים?', type: 'single', options: ['כן', 'לא'] },
+    pcBankStatements: { name: 'האם צורפו דפי חשבון בנק עדכניים?', type: 'single', options: ['כן', 'לא'] },
+    pcPropertyMatch: { name: 'האם פרטי הנכס תואמים לחוזה הרכישה?', type: 'single', options: ['כן', 'לא'] },
+    pcTaxApproval: { name: 'האם קיים אישור מס רכישה / פטור?', type: 'single', options: ['כן', 'לא'] }
+  };
+
+  const DEFAULT_LISTS = {
+    deal: ['clientId', 'fullName', 'phone', 'email', 'dealType', 'collateralType', 'propertyLocation', 'employmentProfile'],
+    execution: ['execTrack', 'execDigitalSign', 'execExtraDocs', 'execDeliveryPref', 'execInsurance', 'execPowerOfAttorney', 'execMeeting'],
+    precheck: ['pcSingleHome', 'pcExistingLien', 'pcEquitySource', 'pcGuarantors', 'pcIncomeProof', 'pcBankStatements', 'pcPropertyMatch', 'pcTaxApproval']
+  };
+
+  let editingFieldId = null;
+  let editingListKey = null;
+  let isCreatingField = false;
+  let draftOptions = [];
+
+  function normalizeType(type) {
+    return INPUT_TYPE_LABELS[type] ? type : 'text';
+  }
+
+  function cloneFieldDef(base) {
+    return {
+      name: base.name,
+      type: normalizeType(base.type),
+      options: Array.isArray(base.options) ? base.options.map(String) : []
+    };
+  }
+
+  function defaultSettings() {
+    const required = {};
+    const fields = {};
+    const lists = {
+      deal: [...DEFAULT_LISTS.deal],
+      execution: [...DEFAULT_LISTS.execution],
+      precheck: [...DEFAULT_LISTS.precheck]
+    };
+    const allIds = [...lists.deal, ...lists.execution, ...lists.precheck];
+    allIds.forEach((id, index) => {
+      required[id] = index < 12;
+      fields[id] = cloneFieldDef(FIELD_DEFAULTS[id]);
+    });
+    return { required, fields, lists };
+  }
+
+  function normalizeList(savedList, fallback) {
+    if (!Array.isArray(savedList)) return [...fallback];
+    const cleaned = savedList.map(String).filter(Boolean);
+    return cleaned.length ? cleaned : [...fallback];
+  }
+
+  function loadSettings() {
+    const defaults = defaultSettings();
+    try {
+      const parsed = JSON.parse(localStorage.getItem(ADMIN_SETTINGS_KEY) || 'null');
+      if (!parsed) return defaults;
+
+      const merged = defaultSettings();
+      merged.lists = {
+        deal: normalizeList(parsed.lists?.deal, DEFAULT_LISTS.deal),
+        execution: normalizeList(parsed.lists?.execution, DEFAULT_LISTS.execution),
+        precheck: normalizeList(parsed.lists?.precheck, DEFAULT_LISTS.precheck)
+      };
+
+      const allIds = [...merged.lists.deal, ...merged.lists.execution, ...merged.lists.precheck];
+      merged.fields = {};
+      merged.required = {};
+
+      allIds.forEach((id) => {
+        const saved = parsed.fields?.[id];
+        const base = FIELD_DEFAULTS[id] || { name: 'שדה חדש', type: 'text', options: [] };
+        merged.fields[id] = saved
+          ? {
+              name: typeof saved.name === 'string' && saved.name.trim() ? saved.name.trim() : base.name,
+              type: normalizeType(saved.type || base.type),
+              options: Array.isArray(saved.options) ? saved.options.map(String) : [...(base.options || [])]
+            }
+          : cloneFieldDef(base);
+        merged.required[id] = typeof parsed.required?.[id] === 'boolean'
+          ? parsed.required[id]
+          : true;
+      });
+
+      return merged;
+    } catch (_) {
+      return defaults;
+    }
+  }
+
+  function saveSettings(settings) {
+    try { localStorage.setItem(ADMIN_SETTINGS_KEY, JSON.stringify(settings)); } catch (_) {}
+  }
+
+  let adminSettings = loadSettings();
+
+  function getField(id) {
+    return adminSettings.fields[id] || FIELD_DEFAULTS[id] || { name: 'שדה חדש', type: 'text', options: [] };
+  }
+
+  function getListIds(listKey) {
+    return adminSettings.lists?.[listKey] || [];
+  }
+
+  function findListKeyForField(fieldId) {
+    for (const key of ['deal', 'execution', 'precheck']) {
+      if (getListIds(key).includes(fieldId)) return key;
+    }
+    return null;
+  }
+
+  function escapeHtml(value) {
+    return String(value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function fieldRowHtml(fieldId) {
+    const field = getField(fieldId);
+    const checked = adminSettings.required[fieldId] !== false;
+    const typeLabel = INPUT_TYPE_LABELS[normalizeType(field.type)] || INPUT_TYPE_LABELS.text;
+    return `
+      <li class="admin-field-row" data-field-id="${fieldId}">
+        <div class="admin-field-info">
+          <div class="admin-field-name-row">
+            <span class="admin-field-name">${escapeHtml(field.name)}</span>
+            <button type="button" class="admin-field-edit-btn" onclick="openFieldEditor('${fieldId}')" aria-label="עריכת שדה: ${escapeHtml(field.name)}" title="עריכת שדה">
+              ${EDIT_ICON}
+            </button>
+          </div>
+          <span class="admin-field-hint">${typeLabel}</span>
+        </div>
+        <div class="admin-field-controls">
+          <span class="admin-field-required-label">שדה חובה</span>
+          <label class="admin-switch">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleAdminFieldRequired('${fieldId}', this.checked)" aria-label="שדה חובה: ${escapeHtml(field.name)}">
+            <span class="admin-switch-track"><span class="admin-switch-thumb"></span></span>
+          </label>
+        </div>
+      </li>
+    `;
+  }
+
+  function renderAdminFields() {
+    const dealList = document.getElementById('adminDealFields');
+    const execList = document.getElementById('adminExecutionFields');
+    const precheckList = document.getElementById('adminPrecheckFields');
+    if (dealList) dealList.innerHTML = getListIds('deal').map(fieldRowHtml).join('');
+    if (execList) execList.innerHTML = getListIds('execution').map(fieldRowHtml).join('');
+    if (precheckList) precheckList.innerHTML = getListIds('precheck').map(fieldRowHtml).join('');
+    syncAdminTabCounts();
+  }
+
+  function syncAdminTabCounts() {
+    const dealCount = getListIds('deal').length;
+    const questionnaireCount = getListIds('execution').length + getListIds('precheck').length;
+    const docsCount = (typeof adminDocuments !== 'undefined' && Array.isArray(adminDocuments))
+      ? adminDocuments.length
+      : 0;
+    const dealMeta = document.getElementById('adminTabDealMeta');
+    const qMeta = document.getElementById('adminTabQuestionnaireMeta');
+    const docsMeta = document.getElementById('adminTabDocsMeta');
+    if (dealMeta) dealMeta.textContent = `הקשר עסקה - ${dealCount}`;
+    if (qMeta) qMeta.textContent = `שאלון - ${questionnaireCount}`;
+    if (docsMeta) docsMeta.textContent = `מסמכים ותנאים - ${docsCount}`;
+  }
+
+  function toggleAdminFieldRequired(fieldId, checked) {
+    adminSettings.required[fieldId] = !!checked;
+    saveSettings(adminSettings);
+  }
+
+  function getSelectedType() {
+    const checked = document.querySelector('input[name="adminFieldType"]:checked');
+    return normalizeType(checked?.value);
+  }
+
+  function syncTypeOptionStyles() {
+    const selected = getSelectedType();
+    document.querySelectorAll('.admin-type-option').forEach((el) => {
+      el.classList.toggle('is-selected', el.dataset.type === selected);
+    });
+  }
+
+  function needsOptions(type) {
+    return type === 'single' || type === 'multi';
+  }
+
+  function renderDraftOptions() {
+    const list = document.getElementById('adminOptionsList');
+    if (!list) return;
+    if (!draftOptions.length) draftOptions = [''];
+    list.innerHTML = draftOptions.map((value, index) => `
+      <li class="admin-option-row">
+        <input type="text" class="form-input" value="${escapeHtml(value)}" placeholder="אפשרות ${index + 1}" oninput="updateDraftOption(${index}, this.value)" aria-label="אפשרות ${index + 1}">
+        <button type="button" class="admin-option-remove" onclick="removeFieldOption(${index})" aria-label="מחיקת אפשרות" ${draftOptions.length <= 1 ? 'disabled' : ''}>×</button>
+      </li>
+    `).join('');
+  }
+
+  function onFieldTypeChange() {
+    syncTypeOptionStyles();
+    const type = getSelectedType();
+    const block = document.getElementById('adminOptionsBlock');
+    const show = needsOptions(type);
+    if (block) block.hidden = !show;
+    if (show) {
+      if (!draftOptions.length) draftOptions = ['כן', 'לא'];
+      renderDraftOptions();
+    }
+  }
+
+  function addFieldOption() {
+    draftOptions.push('');
+    renderDraftOptions();
+    const inputs = document.querySelectorAll('#adminOptionsList .form-input');
+    inputs[inputs.length - 1]?.focus();
+  }
+
+  function updateDraftOption(index, value) {
+    draftOptions[index] = value;
+  }
+
+  function removeFieldOption(index) {
+    if (draftOptions.length <= 1) return;
+    draftOptions.splice(index, 1);
+    renderDraftOptions();
+  }
+
+  function setDeleteButtonVisible(visible) {
+    const btn = document.getElementById('adminFieldDeleteBtn');
+    if (btn) btn.hidden = !visible;
+  }
+
+  function openFieldEditor(fieldId) {
+    const field = getField(fieldId);
+    editingFieldId = fieldId;
+    editingListKey = findListKeyForField(fieldId);
+    isCreatingField = false;
+    draftOptions = Array.isArray(field.options) && field.options.length ? [...field.options] : ['כן', 'לא'];
+
+    document.getElementById('adminFieldModalTitle').textContent = 'עריכת שדה';
+    document.getElementById('adminFieldModalSub').textContent = 'בחרו סוג אינפוט. לבחירה יחידה או מרובה ניתן להוסיף אפשרויות.';
+    document.getElementById('adminFieldNameInput').value = field.name;
+    setDeleteButtonVisible(true);
+
+    document.querySelectorAll('input[name="adminFieldType"]').forEach((input) => {
+      input.checked = input.value === normalizeType(field.type);
+    });
+    onFieldTypeChange();
+
+    const modal = document.getElementById('adminFieldModal');
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.getElementById('adminFieldNameInput').focus();
+  }
+
+  function openNewFieldEditor(listKey) {
+    if (!['deal', 'execution', 'precheck'].includes(listKey)) return;
+    editingFieldId = null;
+    editingListKey = listKey;
+    isCreatingField = true;
+    draftOptions = ['כן', 'לא'];
+
+    document.getElementById('adminFieldModalTitle').textContent = 'הוספת שדה';
+    document.getElementById('adminFieldModalSub').textContent = 'הגדירו שם, סוג אינפוט ואפשרויות בחירה במידת הצורך.';
+    document.getElementById('adminFieldNameInput').value = '';
+    setDeleteButtonVisible(false);
+
+    document.querySelectorAll('input[name="adminFieldType"]').forEach((input) => {
+      input.checked = input.value === 'text';
+    });
+    onFieldTypeChange();
+
+    const modal = document.getElementById('adminFieldModal');
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.getElementById('adminFieldNameInput').focus();
+  }
+
+  function closeFieldEditor() {
+    const modal = document.getElementById('adminFieldModal');
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    editingFieldId = null;
+    editingListKey = null;
+    isCreatingField = false;
+    draftOptions = [];
+    setDeleteButtonVisible(false);
+  }
+
+  function createFieldId() {
+    return `custom_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+  }
+
+  function saveFieldEditor() {
+    const name = document.getElementById('adminFieldNameInput').value.trim();
+    if (!name) {
+      document.getElementById('adminFieldNameInput').focus();
+      return;
+    }
+    const type = getSelectedType();
+    let options = [];
+    if (needsOptions(type)) {
+      options = draftOptions.map((o) => String(o).trim()).filter(Boolean);
+      if (!options.length) {
+        document.querySelector('#adminOptionsList .form-input')?.focus();
+        return;
+      }
+    }
+
+    if (isCreatingField) {
+      if (!editingListKey) return;
+      const newId = createFieldId();
+      adminSettings.fields[newId] = { name, type, options };
+      adminSettings.required[newId] = true;
+      if (!adminSettings.lists[editingListKey]) adminSettings.lists[editingListKey] = [];
+      adminSettings.lists[editingListKey].push(newId);
+    } else {
+      if (!editingFieldId) return;
+      adminSettings.fields[editingFieldId] = { name, type, options };
+    }
+
+    saveSettings(adminSettings);
+    closeFieldEditor();
+    renderAdminFields();
+  }
+
+  function deleteFieldFromEditor() {
+    if (isCreatingField || !editingFieldId) return;
+    const field = getField(editingFieldId);
+    if (!confirm(`למחוק את השדה "${field.name}"?`)) return;
+
+    const listKey = editingListKey || findListKeyForField(editingFieldId);
+    if (listKey && Array.isArray(adminSettings.lists[listKey])) {
+      adminSettings.lists[listKey] = adminSettings.lists[listKey].filter((id) => id !== editingFieldId);
+    }
+    delete adminSettings.fields[editingFieldId];
+    delete adminSettings.required[editingFieldId];
+
+    saveSettings(adminSettings);
+    closeFieldEditor();
+    renderAdminFields();
+  }
+
+  /* ── Documents catalog ── */
+  const ADMIN_DOCS_KEY = 'demoAdminDocuments';
+  const DOC_CATEGORIES = [
+    'מיועדים למסירה ללקוח',
+    'מיועדים לחתימת לקוח',
+    'צריכים להתקבל מהלקוח',
+    'בדיקת קדם',
+    'כללי'
+  ];
+  const DOC_SIGNATURES = ['חתימת לקוח', 'ללא חתימה', 'חתימת בנקאי', 'חתימה דיגיטלית'];
+  const DRAG_ICON = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="4" r="1.1"/><circle cx="10.5" cy="4" r="1.1"/><circle cx="5.5" cy="8" r="1.1"/><circle cx="10.5" cy="8" r="1.1"/><circle cx="5.5" cy="12" r="1.1"/><circle cx="10.5" cy="12" r="1.1"/></svg>';
+  const TRASH_ICON = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 4.5h9M6.2 4.4V3.3h3.6v1.1M5 4.5l.5 8.2h5l.5-8.2" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  let adminDocuments = [];
+  let expandedDocId = null;
+  let docsDragId = null;
+
+  function defaultAdminDocuments() {
+    const seed = [
+      { name: 'ייפוי כוח מתמשך', category: 'מיועדים למסירה ללקוח', signature: 'ללא חתימה', context: 'משכ', explanation: 'מסמך ייפוי כוח לטיפול בעסקת המשכנתא.', clientGuide: '', bankerNote: '', aiHints: 'כותרת ייפוי כוח, פרטי מייפה כוח ומיופה כוח' },
+      { name: 'דוח שמאות מקרקעין', category: 'מיועדים למסירה ללקוח', signature: 'ללא חתימה', context: 'משכ', explanation: 'דוח שמאות לנכס המשמש כבטוחה.', clientGuide: '', bankerNote: 'לוודא שהשמאות עדכנית ותואמת לכתובת הנכס.', aiHints: 'כותרת דוח שמאות, פרטי נכס, שווי מוערך' },
+      { name: 'תנאים עיקריים', category: 'מיועדים למסירה ללקוח', signature: 'ללא חתימה', context: 'משכ', explanation: 'סיכום התנאים העיקריים של ההלוואה.', clientGuide: '', bankerNote: '', aiHints: '' },
+      { name: 'לוח סילוקין', category: 'מיועדים למסירה ללקוח', signature: 'ללא חתימה', context: 'משכ', explanation: 'לוח תשלומים מפורט להלוואה.', clientGuide: '', bankerNote: '', aiHints: 'טבלת תשלומים, קרן וריבית' },
+      { name: 'סיכום תנאים', category: 'מיועדים למסירה ללקוח', signature: 'ללא חתימה', context: 'משכ', explanation: '', clientGuide: '', bankerNote: '', aiHints: '' },
+      { name: 'דף מידע על ביטוח', category: 'מיועדים למסירה ללקוח', signature: 'ללא חתימה', context: 'משכ', explanation: '', clientGuide: '', bankerNote: '', aiHints: '' },
+      { name: 'ביטוח חיים — הצמדה למשכנתא', category: 'מיועדים למסירה ללקוח', signature: 'ללא חתימה', context: 'משכ', explanation: '', clientGuide: '', bankerNote: '', aiHints: '' },
+      { name: 'הסבר זכויות לווה', category: 'מיועדים למסירה ללקוח', signature: 'ללא חתימה', context: 'משכ', explanation: '', clientGuide: '', bankerNote: '', aiHints: '' },
+      { name: 'פירוט עלויות נלוות', category: 'מיועדים למסירה ללקוח', signature: 'ללא חתימה', context: 'משכ', explanation: '', clientGuide: '', bankerNote: '', aiHints: '' },
+      { name: 'הסכם הלוואה', category: 'מיועדים לחתימת לקוח', signature: 'חתימת לקוח', context: 'משכ', explanation: 'הסכם ההלוואה המחייב לחתימת הלקוח.', clientGuide: 'יש לקרוא בעיון ולחתום בכל העמודים המסומנים.', bankerNote: '', aiHints: 'כותרת הסכם הלוואה, חתימות בסוף המסמך' },
+      { name: 'גילוי נאות', category: 'מיועדים לחתימת לקוח', signature: 'חתימת לקוח', context: 'משכ', explanation: '', clientGuide: '', bankerNote: '', aiHints: '' },
+      {
+        name: 'הרשאה לחיוב חשבון',
+        category: 'מיועדים לחתימת לקוח',
+        signature: 'חתימת לקוח',
+        context: 'משכ',
+        explanation: 'מסמך המאפשר לבנק לחייב את חשבון הלקוח בגין המשכנתה',
+        clientGuide: '',
+        bankerNote: 'במידה ומבוקש לחייב חשבון שאינו מתנהל בקבוצת הבינלאומי יש לבקש מהלקוח להקים הרשאה לחשבון אותו מבקש לחייב ולצרף אסמכתא מתאימה על הקמת ההרשאה',
+        aiHints: "למשל: כותרת 'אישור יתרות', לוגו הבנק בראש הדף, טבלת יתרות לפי חשבון"
+      },
+      { name: 'הסכמת בן/בת זוג', category: 'מיועדים לחתימת לקוח', signature: 'חתימת לקוח', context: 'משכ', explanation: '', clientGuide: '', bankerNote: '', aiHints: '' },
+      { name: 'תעודת זהות', category: 'צריכים להתקבל מהלקוח', signature: 'ללא חתימה', context: 'משכ', explanation: 'צילום תעודת זהות של הלווה.', clientGuide: 'יש לצלם את שני צדי התעודה בבירור.', bankerNote: '', aiHints: 'מספר זהות, תאריך הנפקה, תמונה' },
+      { name: 'תלושי שכר 3 חודשים אחרונים', category: 'צריכים להתקבל מהלקוח', signature: 'ללא חתימה', context: 'משכ', explanation: '', clientGuide: '', bankerNote: '', aiHints: 'שם מעסיק, ברוטו/נטו, חודש שכר' },
+      { name: 'אישור יתרות בנקאי', category: 'צריכים להתקבל מהלקוח', signature: 'ללא חתימה', context: 'משכ', explanation: '', clientGuide: '', bankerNote: '', aiHints: "כותרת 'אישור יתרות', לוגו הבנק, טבלת יתרות" },
+      { name: 'אישור מס הכנסה', category: 'צריכים להתקבל מהלקוח', signature: 'ללא חתימה', context: 'משכ', explanation: '', clientGuide: '', bankerNote: '', aiHints: '' },
+      { name: 'אישור עו"ד על הנכס', category: 'צריכים להתקבל מהלקוח', signature: 'ללא חתימה', context: 'משכ', explanation: '', clientGuide: '', bankerNote: '', aiHints: '' },
+      { name: 'נסח טאבו', category: 'צריכים להתקבל מהלקוח', signature: 'ללא חתימה', context: 'משכ', explanation: '', clientGuide: '', bankerNote: '', aiHints: 'גוש/חלקה, בעלויות, שעבודים' },
+      { name: 'חוזה רכישה חתום', category: 'צריכים להתקבל מהלקוח', signature: 'ללא חתימה', context: 'משכ', explanation: '', clientGuide: '', bankerNote: '', aiHints: '' },
+      { name: 'אישור משכורת', category: 'בדיקת קדם', signature: 'ללא חתימה', context: 'משכ', explanation: '', clientGuide: '', bankerNote: '', aiHints: '' },
+      { name: 'דוח ריכוז נתונים', category: 'בדיקת קדם', signature: 'ללא חתימה', context: 'משכ', explanation: '', clientGuide: '', bankerNote: '', aiHints: '' },
+      { name: 'אישור מס רכישה', category: 'בדיקת קדם', signature: 'ללא חתימה', context: 'משכ', explanation: '', clientGuide: '', bankerNote: '', aiHints: '' },
+      { name: 'מסמך כללי לדוגמה', category: 'כללי', signature: 'חתימת לקוח', context: 'כללי', explanation: '', clientGuide: '', bankerNote: '', aiHints: '' }
+    ];
+    return seed.map((doc, index) => ({
+      id: `doc_${index + 1}`,
+      order: index + 1,
+      ...doc
+    }));
+  }
+
+  function normalizeDocument(raw, fallbackOrder) {
+    return {
+      id: String(raw?.id || createFieldId()),
+      order: Number.isFinite(Number(raw?.order)) ? Number(raw.order) : fallbackOrder,
+      name: typeof raw?.name === 'string' && raw.name.trim() ? raw.name.trim() : 'מסמך חדש',
+      category: DOC_CATEGORIES.includes(raw?.category) ? raw.category : DOC_CATEGORIES[0],
+      signature: DOC_SIGNATURES.includes(raw?.signature) ? raw.signature : DOC_SIGNATURES[0],
+      context: typeof raw?.context === 'string' ? raw.context : 'משכ',
+      explanation: typeof raw?.explanation === 'string' ? raw.explanation : '',
+      clientGuide: typeof raw?.clientGuide === 'string' ? raw.clientGuide : '',
+      bankerNote: typeof raw?.bankerNote === 'string' ? raw.bankerNote : '',
+      aiHints: typeof raw?.aiHints === 'string' ? raw.aiHints : ''
+    };
+  }
+
+  function loadAdminDocuments() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(ADMIN_DOCS_KEY) || 'null');
+      if (Array.isArray(parsed) && parsed.length) {
+        return parsed.map((doc, index) => normalizeDocument(doc, index + 1));
+      }
+    } catch (_) {}
+    return defaultAdminDocuments();
+  }
+
+  function saveAdminDocuments() {
+    try { localStorage.setItem(ADMIN_DOCS_KEY, JSON.stringify(adminDocuments)); } catch (_) {}
+  }
+
+  function sortDocumentsByOrder() {
+    adminDocuments.sort((a, b) => a.order - b.order || a.name.localeCompare(b.name, 'he'));
+    adminDocuments.forEach((doc, index) => { doc.order = index + 1; });
+  }
+
+  function findDoc(id) {
+    return adminDocuments.find((doc) => doc.id === id) || null;
+  }
+
+  function populateDocFilters() {
+    const catSelect = document.getElementById('adminDocsCategoryFilter');
+    const sigSelect = document.getElementById('adminDocsSignatureFilter');
+    if (catSelect && catSelect.options.length <= 1) {
+      DOC_CATEGORIES.forEach((cat) => {
+        const opt = document.createElement('option');
+        opt.value = cat;
+        opt.textContent = cat;
+        catSelect.appendChild(opt);
+      });
+    }
+    if (sigSelect && sigSelect.options.length <= 1) {
+      DOC_SIGNATURES.forEach((sig) => {
+        const opt = document.createElement('option');
+        opt.value = sig;
+        opt.textContent = sig;
+        sigSelect.appendChild(opt);
+      });
+    }
+  }
+
+  function getFilteredDocuments() {
+    const q = (document.getElementById('adminDocsSearch')?.value || '').trim().toLowerCase();
+    const cat = document.getElementById('adminDocsCategoryFilter')?.value || '';
+    const sig = document.getElementById('adminDocsSignatureFilter')?.value || '';
+    return adminDocuments
+      .slice()
+      .sort((a, b) => a.order - b.order)
+      .filter((doc) => {
+        if (cat && doc.category !== cat) return false;
+        if (sig && doc.signature !== sig) return false;
+        if (!q) return true;
+        const hay = `${doc.name} ${doc.context} ${doc.category} ${doc.explanation}`.toLowerCase();
+        return hay.includes(q);
+      });
+  }
+
+  function optionsHtml(values, selected) {
+    return values.map((value) => (
+      `<option value="${escapeHtml(value)}" ${value === selected ? 'selected' : ''}>${escapeHtml(value)}</option>`
+    )).join('');
+  }
+
+  function docItemHtml(doc) {
+    const open = expandedDocId === doc.id;
+    const chevron = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.2 6.2 8 10l3.8-3.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    return `
+      <li class="admin-doc-item ${open ? 'is-open' : ''}" data-doc-id="${doc.id}">
+        <div class="admin-doc-summary" onclick="toggleAdminDoc('${doc.id}', event)" role="button" tabindex="0" aria-expanded="${open ? 'true' : 'false'}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleAdminDoc('${doc.id}', event);}">
+          <button type="button" class="admin-doc-drag" draggable="true"
+            ondragstart="onDocDragStart(event, '${doc.id}')"
+            ondragend="onDocDragEnd(event)"
+            aria-label="גרירת מסמך לשינוי מיקום"
+            title="גרור לשינוי מיקום"
+            onclick="event.stopPropagation()">${DRAG_ICON}</button>
+          <div class="admin-doc-order-wrap" onclick="event.stopPropagation()">
+            <span class="admin-doc-order-hash">#</span>
+            <input type="number" class="admin-doc-order-input" min="1" max="${adminDocuments.length}"
+              value="${doc.order}" aria-label="מיקום מסמך"
+              onchange="setDocOrder('${doc.id}', this.value)"
+              onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}">
+          </div>
+          <div class="admin-doc-summary-main">
+            <span class="admin-doc-summary-name">${escapeHtml(doc.name)}</span>
+            <span class="admin-doc-summary-cat">${escapeHtml(doc.category)}</span>
+          </div>
+          <span class="admin-doc-chevron" aria-hidden="true">${chevron}</span>
+        </div>
+        <div class="admin-doc-body">
+          <div class="admin-doc-body-inner">
+            <div class="admin-doc-body-content">
+              <div class="admin-doc-edit-row">
+                <input type="text" class="admin-doc-name-input" value="${escapeHtml(doc.name)}"
+                  aria-label="שם המסמך" oninput="updateDocField('${doc.id}', 'name', this.value)">
+                <select class="admin-doc-select" aria-label="קטגוריה" onchange="updateDocField('${doc.id}', 'category', this.value)">
+                  ${optionsHtml(DOC_CATEGORIES, doc.category)}
+                </select>
+                <select class="admin-doc-select" aria-label="סוג חתימה" onchange="updateDocField('${doc.id}', 'signature', this.value)">
+                  ${optionsHtml(DOC_SIGNATURES, doc.signature)}
+                </select>
+                <input type="text" class="admin-doc-context-input" value="${escapeHtml(doc.context)}"
+                  aria-label="הקשר טיפול" oninput="updateDocField('${doc.id}', 'context', this.value)">
+                <button type="button" class="admin-doc-delete-btn" onclick="deleteAdminDocument('${doc.id}')" aria-label="מחיקת מסמך" title="מחיקה">
+                  ${TRASH_ICON}
+                </button>
+              </div>
+              <div class="admin-doc-fields">
+                <div class="admin-doc-field">
+                  <label>הסבר</label>
+                  <textarea class="admin-doc-textarea" rows="2" oninput="updateDocField('${doc.id}', 'explanation', this.value)">${escapeHtml(doc.explanation)}</textarea>
+                </div>
+                <div class="admin-doc-field">
+                  <label>הנחיות ללקוח</label>
+                  <textarea class="admin-doc-textarea" rows="2" oninput="updateDocField('${doc.id}', 'clientGuide', this.value)">${escapeHtml(doc.clientGuide)}</textarea>
+                </div>
+                <div class="admin-doc-field">
+                  <label>הערת בנקאי</label>
+                  <textarea class="admin-doc-textarea" rows="3" oninput="updateDocField('${doc.id}', 'bankerNote', this.value)">${escapeHtml(doc.bankerNote)}</textarea>
+                </div>
+                <div class="admin-doc-field">
+                  <label>
+                    <img class="admin-doc-field-ai-icon" src="ai-sparkle.png" alt="">
+                    הנחיות זיהוי לבינה — איך לזהות את המסמך
+                  </label>
+                  <textarea class="admin-doc-textarea" rows="2" placeholder="למשל: כותרת 'אישור יתרות', לוגו הבנק בראש הדף, טבלת יתרות לפי חשבון" oninput="updateDocField('${doc.id}', 'aiHints', this.value)">${escapeHtml(doc.aiHints)}</textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </li>
+    `;
+  }
+
+  function renderAdminDocs() {
+    populateDocFilters();
+    const list = document.getElementById('adminDocsList');
+    const countEl = document.getElementById('adminDocsCount');
+    if (!list) return;
+    const filtered = getFilteredDocuments();
+    const total = adminDocuments.length;
+    if (countEl) countEl.textContent = `${filtered.length}/${total} מספר כלל`;
+    if (!filtered.length) {
+      list.innerHTML = `<li class="admin-docs-empty">לא נמצאו מסמכים התואמים לחיפוש.</li>`;
+    } else {
+      list.innerHTML = filtered.map(docItemHtml).join('');
+      list.querySelectorAll('.admin-doc-item').forEach((item) => {
+        item.addEventListener('dragover', onDocDragOver);
+        item.addEventListener('drop', onDocDrop);
+        item.addEventListener('dragleave', onDocDragLeave);
+      });
+    }
+    syncAdminTabCounts();
+  }
+
+  function toggleAdminDoc(docId, event) {
+    if (event?.target?.closest?.('.admin-doc-order-wrap, .admin-doc-drag, input, select, textarea, button')) return;
+    const wasOpen = expandedDocId === docId;
+
+    if (expandedDocId && expandedDocId !== docId) {
+      const prev = document.querySelector(`.admin-doc-item[data-doc-id="${expandedDocId}"]`);
+      prev?.classList.remove('is-open');
+      prev?.querySelector('.admin-doc-summary')?.setAttribute('aria-expanded', 'false');
+    }
+
+    expandedDocId = wasOpen ? null : docId;
+    const item = document.querySelector(`.admin-doc-item[data-doc-id="${docId}"]`);
+    if (!item) {
+      renderAdminDocs();
+      return;
+    }
+    item.classList.toggle('is-open', !wasOpen);
+    item.querySelector('.admin-doc-summary')?.setAttribute('aria-expanded', String(!wasOpen));
+  }
+
+  function updateDocField(docId, key, value) {
+    const doc = findDoc(docId);
+    if (!doc) return;
+    doc[key] = value;
+    if (key === 'name' || key === 'category') {
+      const item = document.querySelector(`.admin-doc-item[data-doc-id="${docId}"]`);
+      if (item) {
+        const nameEl = item.querySelector('.admin-doc-summary-name');
+        const catEl = item.querySelector('.admin-doc-summary-cat');
+        if (key === 'name' && nameEl) nameEl.textContent = value;
+        if (key === 'category' && catEl) catEl.textContent = value;
+      }
+    }
+    saveAdminDocuments();
+  }
+
+  function setDocOrder(docId, rawValue) {
+    const doc = findDoc(docId);
+    if (!doc) return;
+    let target = parseInt(rawValue, 10);
+    if (!Number.isFinite(target)) {
+      renderAdminDocs();
+      return;
+    }
+    target = Math.max(1, Math.min(adminDocuments.length, target));
+    const sorted = adminDocuments.slice().sort((a, b) => a.order - b.order);
+    const fromIndex = sorted.findIndex((d) => d.id === docId);
+    if (fromIndex < 0) return;
+    const [moved] = sorted.splice(fromIndex, 1);
+    sorted.splice(target - 1, 0, moved);
+    sorted.forEach((d, index) => { d.order = index + 1; });
+    adminDocuments = sorted;
+    saveAdminDocuments();
+    renderAdminDocs();
+  }
+
+  function onDocDragStart(event, docId) {
+    docsDragId = docId;
+    event.dataTransfer.effectAllowed = 'move';
+    event.dataTransfer.setData('text/plain', docId);
+    const item = document.querySelector(`.admin-doc-item[data-doc-id="${docId}"]`);
+    if (item) item.classList.add('is-dragging');
+  }
+
+  function onDocDragEnd() {
+    docsDragId = null;
+    document.querySelectorAll('.admin-doc-item.is-dragging, .admin-doc-item.is-drag-over')
+      .forEach((el) => el.classList.remove('is-dragging', 'is-drag-over'));
+  }
+
+  function onDocDragOver(event) {
+    event.preventDefault();
+    const item = event.currentTarget;
+    if (!item || item.dataset.docId === docsDragId) return;
+    item.classList.add('is-drag-over');
+  }
+
+  function onDocDragLeave(event) {
+    event.currentTarget?.classList.remove('is-drag-over');
+  }
+
+  function onDocDrop(event) {
+    event.preventDefault();
+    const targetId = event.currentTarget?.dataset?.docId;
+    const sourceId = docsDragId || event.dataTransfer.getData('text/plain');
+    event.currentTarget?.classList.remove('is-drag-over');
+    if (!sourceId || !targetId || sourceId === targetId) return;
+    const sorted = adminDocuments.slice().sort((a, b) => a.order - b.order);
+    const fromIndex = sorted.findIndex((d) => d.id === sourceId);
+    const toIndex = sorted.findIndex((d) => d.id === targetId);
+    if (fromIndex < 0 || toIndex < 0) return;
+    const [moved] = sorted.splice(fromIndex, 1);
+    sorted.splice(toIndex, 0, moved);
+    sorted.forEach((d, index) => { d.order = index + 1; });
+    adminDocuments = sorted;
+    saveAdminDocuments();
+    renderAdminDocs();
+  }
+
+  function addAdminDocument() {
+    const nextOrder = adminDocuments.length + 1;
+    const doc = normalizeDocument({
+      id: createFieldId(),
+      order: nextOrder,
+      name: 'מסמך חדש',
+      category: 'כללי',
+      signature: 'חתימת לקוח',
+      context: 'משכ',
+      explanation: '',
+      clientGuide: '',
+      bankerNote: '',
+      aiHints: ''
+    }, nextOrder);
+    adminDocuments.push(doc);
+    sortDocumentsByOrder();
+    expandedDocId = null;
+    saveAdminDocuments();
+    renderAdminDocs();
+    const item = document.querySelector(`.admin-doc-item[data-doc-id="${doc.id}"]`);
+    item?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    requestAnimationFrame(() => {
+      expandedDocId = doc.id;
+      item?.classList.add('is-open');
+      item?.querySelector('.admin-doc-summary')?.setAttribute('aria-expanded', 'true');
+      item?.querySelector('.admin-doc-name-input')?.focus();
+    });
+  }
+
+  function deleteAdminDocument(docId) {
+    const doc = findDoc(docId);
+    if (!doc) return;
+    if (!confirm(`למחוק את המסמך "${doc.name}"?`)) return;
+    adminDocuments = adminDocuments.filter((d) => d.id !== docId);
+    sortDocumentsByOrder();
+    if (expandedDocId === docId) expandedDocId = null;
+    saveAdminDocuments();
+    renderAdminDocs();
+  }
+
+  function switchAdminTab(tab) {
+    const next = tab === 'questionnaire' || tab === 'docs' ? tab : 'deal';
+    document.querySelectorAll('.admin-main-tab').forEach((btn) => {
+      const active = btn.dataset.adminTab === next;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+    document.getElementById('adminPanelDeal').hidden = next !== 'deal';
+    document.getElementById('adminPanelQuestionnaire').hidden = next !== 'questionnaire';
+    document.getElementById('adminPanelDocs').hidden = next !== 'docs';
+    if (next === 'docs') renderAdminDocs();
+  }
+
+  function setPersona(persona) {
+    const p = (persona === 'hq' || persona === 'admin') ? persona : 'banker';
+    try { localStorage.setItem('demoPersona', p); } catch (_) {}
+    document.body.dataset.persona = p;
+    document.getElementById('personaBankerBtn')?.setAttribute('aria-pressed', String(p === 'banker'));
+    document.getElementById('personaHqBtn')?.setAttribute('aria-pressed', String(p === 'hq'));
+    document.getElementById('personaAdminBtn')?.setAttribute('aria-pressed', String(p === 'admin'));
+    const btn = document.getElementById('adminSettingsBtn');
+    if (btn) btn.hidden = p !== 'admin';
+    if (p !== 'admin') window.location.href = 'dashboard.html';
+  }
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && document.getElementById('adminFieldModal')?.classList.contains('open')) {
+      closeFieldEditor();
+    }
+  });
+
+  try { localStorage.setItem('demoPersona', 'admin'); } catch (_) {}
+  adminDocuments = loadAdminDocuments();
+  sortDocumentsByOrder();
+  renderAdminFields();
+  renderAdminDocs();
+  switchAdminTab('deal');
+</script>
+</body>
+</html>
