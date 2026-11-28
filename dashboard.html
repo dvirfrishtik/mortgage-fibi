@@ -579,7 +579,7 @@
       width: 160px;
     }
     .col-doc-status {
-      width: 128px;
+      width: 168px;
     }
     .col-precheck,
     th.precheck-col,
@@ -693,13 +693,30 @@
       background: var(--navy);
     }
     .doc-status-dist {
-      display: inline-flex;
-      align-items: center;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 5px;
+      width: 152px;
       cursor: default;
+    }
+    .doc-status-stage {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .doc-status-stage-label {
+      flex: 0 0 46px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--text-muted);
     }
     .doc-status-dist-bar {
       display: flex;
-      width: 104px;
+      flex: 1;
+      min-width: 0;
       height: 6px;
       border-radius: 99px;
       overflow: hidden;
@@ -1297,6 +1314,45 @@
       font-size: 14px;
       font-weight: 700;
       color: var(--navy);
+    }
+    .new-case-modal .borrower-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .new-case-modal .borrower-remove-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+    }
+    .new-case-modal .borrower-remove-btn:hover {
+      color: var(--navy);
+      background: #fff;
+    }
+    .new-case-modal .add-borrower-btn {
+      display: inline-flex;
+      align-items: center;
+      margin: -4px 0 16px;
+      border: 1.5px dashed var(--navy-100);
+      background: #fff;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+    .new-case-modal .add-borrower-btn:hover {
+      background: var(--navy-50);
+      border-color: var(--navy);
     }
     .new-case-modal .form-card-body { padding: 18px; }
     .new-case-modal select.form-select-native { display: none; }
@@ -2930,6 +2986,13 @@
     execution: 'מסמכים לביצוע'
   };
 
+  const DOC_STAGE_SHORT_LABELS = {
+    precheck: 'קדם',
+    execution: 'לביצוע'
+  };
+
+  const DOC_STATUS_STAGE_ORDER = ['precheck', 'execution'];
+
   function estimatePrecheckDocTotal(total) {
     const n = Number(total) || 0;
     if (n <= 0) return 0;
@@ -3100,29 +3163,55 @@
     ].filter((item) => item.count > 0);
   }
 
+  function escapeHtmlAttr(value) {
+    return String(value)
+      .replace(/&/g, '&amp;')
+      .replace(/"/g, '&quot;')
+      .replace(/</g, '&lt;');
+  }
+
+  function statusGroupsFromLegend(statuses) {
+    if (Array.isArray(statuses)) {
+      return [
+        { id: 'precheck', title: DOC_STAGE_LABELS.precheck, items: statuses },
+        { id: 'execution', title: DOC_STAGE_LABELS.execution, items: [] }
+      ];
+    }
+    return statuses?.groups || [];
+  }
+
+  function renderStatusBarHtml(items) {
+    return (items || [])
+      .filter((item) => Number(item.count) > 0)
+      .map((item) => `<span class="seg ${item.key}" style="flex:${item.count}"></span>`)
+      .join('');
+  }
+
   function renderDashboardDocumentStatus(dist, statuses, title) {
     if (!dist) return;
+    const groups = statusGroupsFromLegend(statuses);
     const flat = flattenStatusLegend(statuses);
-    const legendPayload = Array.isArray(statuses)
-      ? {
-          groups: [
-            { id: 'precheck', title: DOC_STAGE_LABELS.precheck, items: flat },
-            { id: 'execution', title: DOC_STAGE_LABELS.execution, items: [] }
-          ]
-        }
-      : (statuses || { groups: [] });
-    dist.setAttribute('data-tooltip-title', title);
-    dist.setAttribute('data-status-legend', JSON.stringify(legendPayload));
-    dist.setAttribute(
-      'aria-label',
-      flat.map((item) => `${item.label}: ${item.count}`).join(' · ')
-    );
-    const bar = dist.querySelector('.doc-status-dist-bar');
-    if (bar) {
-      bar.innerHTML = flat
-        .map((item) => `<span class="seg ${item.key}" style="flex:${item.count}"></span>`)
-        .join('');
-    }
+    dist.setAttribute('data-tooltip-title', title || 'סטטוס מסמכים');
+    dist.removeAttribute('data-status-legend');
+    const ariaParts = DOC_STATUS_STAGE_ORDER.map((id) => {
+      const group = groups.find((item) => item.id === id);
+      const items = (group?.items || []).filter((item) => Number(item.count) > 0);
+      const detail = items.length
+        ? items.map((item) => `${item.label} ${item.count}`).join(', ')
+        : 'אין מסמכים';
+      return `${DOC_STAGE_SHORT_LABELS[id]}: ${detail}`;
+    });
+    dist.setAttribute('aria-label', ariaParts.join(' · '));
+    dist.innerHTML = DOC_STATUS_STAGE_ORDER.map((id) => {
+      const group = groups.find((item) => item.id === id) || { items: [] };
+      const items = group.items || [];
+      return (
+        `<div class="doc-status-stage" data-status-legend="${escapeHtmlAttr(JSON.stringify(items))}">` +
+          `<span class="doc-status-stage-label">${DOC_STAGE_SHORT_LABELS[id]}</span>` +
+          `<div class="doc-status-dist-bar">${renderStatusBarHtml(items)}</div>` +
+        `</div>`
+      );
+    }).join('');
   }
 
   function syncDashboardDocumentStatuses(persona) {
@@ -3582,7 +3671,7 @@
 
   function getDashTooltipAnchor(target) {
     return target?.closest?.(
-      '.precheck-icon[data-tooltip], .row-tasks-badge[data-tooltip], .progress-mini[data-upload-legend], .doc-status-dist[data-status-legend], .doc-status-dist[data-tooltip]'
+      '.precheck-icon[data-tooltip], .row-tasks-badge[data-tooltip], .progress-mini[data-upload-legend], .doc-status-stage[data-status-legend]'
     );
   }
 
@@ -3642,31 +3731,51 @@
     </div>
     <div class="new-case-modal-body">
       <div class="new-case-pane is-active" data-pane="1">
-        <div class="form-card">
-          <div class="form-card-header">פרטי לקוח</div>
-          <div class="form-card-body">
-            <div class="form-row">
-              <div class="form-group">
-                <label class="form-label">תעודת זהות <span class="required">*</span></label>
-                <input type="text" class="form-input" id="newCaseClientId" placeholder="000000000" maxlength="9">
-              </div>
-              <div class="form-group">
-                <label class="form-label">שם מלא <span class="required">*</span></label>
-                <input type="text" class="form-input" id="newCaseClientName" placeholder="שם פרטי ושם משפחה" value="ישראל ישראלי">
-              </div>
+        <div id="newCaseBorrowers">
+          <div class="form-card borrower-card" data-borrower="1">
+            <div class="form-card-header borrower-card-header">
+              <span class="borrower-card-title">פרטי לווה</span>
             </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label class="form-label">טלפון <span class="required">*</span></label>
-                <input type="tel" class="form-input" id="newCaseClientPhone" placeholder="05X-XXXXXXX">
+            <div class="form-card-body">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">תעודת זהות <span class="required">*</span></label>
+                  <input type="text" class="form-input borrower-id" id="newCaseClientId" placeholder="000000000" maxlength="9">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">שם מלא <span class="required">*</span></label>
+                  <input type="text" class="form-input borrower-name" id="newCaseClientName" placeholder="שם פרטי ושם משפחה" value="ישראל ישראלי">
+                </div>
               </div>
-              <div class="form-group">
-                <label class="form-label">דואר אלקטרוני <span class="required">*</span></label>
-                <input type="email" class="form-input" id="newCaseClientEmail" placeholder="name@email.com">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">טלפון <span class="required">*</span></label>
+                  <input type="tel" class="form-input borrower-phone" id="newCaseClientPhone" placeholder="05X-XXXXXXX">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">דואר אלקטרוני <span class="required">*</span></label>
+                  <input type="email" class="form-input borrower-email" id="newCaseClientEmail" placeholder="name@email.com">
+                </div>
+              </div>
+              <div class="form-row single">
+                <div class="form-group">
+                  <label class="form-label">פרופיל תעסוקתי <span class="required">*</span></label>
+                  <div class="employment-capsule-group" role="radiogroup" aria-label="פרופיל תעסוקתי">
+                    <button type="button" class="employment-capsule" data-value="employee" onclick="newCaseSelectEmploymentProfile(this)">שכיר</button>
+                    <button type="button" class="employment-capsule" data-value="self-employed" onclick="newCaseSelectEmploymentProfile(this)">עצמאי</button>
+                    <button type="button" class="employment-capsule" data-value="controlling" onclick="newCaseSelectEmploymentProfile(this)">בעל שליטה</button>
+                    <button type="button" class="employment-capsule" data-value="other" onclick="newCaseSelectEmploymentProfile(this)">אחר</button>
+                  </div>
+                  <div class="employment-other-field" hidden>
+                    <label class="form-label">פירוט</label>
+                    <input type="text" class="form-input employment-other-input" placeholder="פרט את הפרופיל התעסוקתי">
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
+        <button type="button" class="add-borrower-btn" onclick="addNewCaseBorrower()">+ הוספת לווה</button>
         <div class="form-card">
           <div class="form-card-header">פרטי העסקה</div>
           <div class="form-card-body">
@@ -3694,21 +3803,6 @@
               <div class="form-group">
                 <label class="form-label">מקום רישום הנכס <span class="required">*</span></label>
                 <input type="text" class="form-input" id="newCasePropertyLocation" placeholder="עיר / טאבו / רמ״י">
-              </div>
-            </div>
-            <div class="form-row single">
-              <div class="form-group">
-                <label class="form-label">פרופיל תעסוקתי <span class="required">*</span></label>
-                <div class="employment-capsule-group" role="radiogroup" aria-label="פרופיל תעסוקתי">
-                  <button type="button" class="employment-capsule" data-value="employee" onclick="newCaseSelectEmploymentProfile(this)">שכיר</button>
-                  <button type="button" class="employment-capsule" data-value="self-employed" onclick="newCaseSelectEmploymentProfile(this)">עצמאי</button>
-                  <button type="button" class="employment-capsule" data-value="controlling" onclick="newCaseSelectEmploymentProfile(this)">בעל שליטה</button>
-                  <button type="button" class="employment-capsule" data-value="other" onclick="newCaseSelectEmploymentProfile(this)">אחר</button>
-                </div>
-                <div class="employment-other-field" id="employmentOtherField" hidden>
-                  <label class="form-label" for="employmentOtherInput">פירוט</label>
-                  <input type="text" class="form-input" id="employmentOtherInput" placeholder="פרט את הפרופיל התעסוקתי">
-                </div>
               </div>
             </div>
           </div>
@@ -3753,6 +3847,7 @@
     newCaseMode = 'create';
     newCaseStep = 1;
     newCaseMaxStep = 1;
+    resetExtraBorrowers();
     syncNewCaseStepUi();
     resetPrecheckSubmitState();
     modal.classList.add('open');
@@ -3765,6 +3860,7 @@
     newCaseMode = 'edit';
     newCaseStep = 1;
     newCaseMaxStep = 1;
+    resetExtraBorrowers();
     populateNewCaseFormFromRow(row);
     syncNewCaseStepUi();
     resetPrecheckSubmitState();
@@ -4302,13 +4398,96 @@
     btn.classList.add('selected');
   }
 
+  let newCaseBorrowerSeq = 1;
+
+  function refreshBorrowerTitles() {
+    const cards = [...document.querySelectorAll('#newCaseBorrowers .borrower-card')];
+    cards.forEach((card, index) => {
+      const title = card.querySelector('.borrower-card-title');
+      if (title) title.textContent = cards.length > 1 ? `פרטי לווה ${index + 1}` : 'פרטי לווה';
+    });
+  }
+
+  function resetExtraBorrowers() {
+    document.querySelectorAll('#newCaseBorrowers .borrower-card').forEach((card, index) => {
+      if (index > 0) card.remove();
+    });
+    newCaseBorrowerSeq = 1;
+    refreshBorrowerTitles();
+  }
+
+  function addNewCaseBorrower() {
+    const list = document.getElementById('newCaseBorrowers');
+    if (!list) return;
+    newCaseBorrowerSeq += 1;
+    const card = document.createElement('div');
+    card.className = 'form-card borrower-card';
+    card.dataset.borrower = String(newCaseBorrowerSeq);
+    card.innerHTML = `
+      <div class="form-card-header borrower-card-header">
+        <span class="borrower-card-title">פרטי לווה</span>
+        <button type="button" class="borrower-remove-btn" onclick="removeNewCaseBorrower(this)">הסרה</button>
+      </div>
+      <div class="form-card-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">תעודת זהות <span class="required">*</span></label>
+            <input type="text" class="form-input borrower-id" placeholder="000000000" maxlength="9">
+          </div>
+          <div class="form-group">
+            <label class="form-label">שם מלא <span class="required">*</span></label>
+            <input type="text" class="form-input borrower-name" placeholder="שם פרטי ושם משפחה">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">טלפון <span class="required">*</span></label>
+            <input type="tel" class="form-input borrower-phone" placeholder="05X-XXXXXXX">
+          </div>
+          <div class="form-group">
+            <label class="form-label">דואר אלקטרוני <span class="required">*</span></label>
+            <input type="email" class="form-input borrower-email" placeholder="name@email.com">
+          </div>
+        </div>
+        <div class="form-row single">
+          <div class="form-group">
+            <label class="form-label">פרופיל תעסוקתי <span class="required">*</span></label>
+            <div class="employment-capsule-group" role="radiogroup" aria-label="פרופיל תעסוקתי">
+              <button type="button" class="employment-capsule" data-value="employee" onclick="newCaseSelectEmploymentProfile(this)">שכיר</button>
+              <button type="button" class="employment-capsule" data-value="self-employed" onclick="newCaseSelectEmploymentProfile(this)">עצמאי</button>
+              <button type="button" class="employment-capsule" data-value="controlling" onclick="newCaseSelectEmploymentProfile(this)">בעל שליטה</button>
+              <button type="button" class="employment-capsule" data-value="other" onclick="newCaseSelectEmploymentProfile(this)">אחר</button>
+            </div>
+            <div class="employment-other-field" hidden>
+              <label class="form-label">פירוט</label>
+              <input type="text" class="form-input employment-other-input" placeholder="פרט את הפרופיל התעסוקתי">
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+    list.appendChild(card);
+    refreshBorrowerTitles();
+    card.querySelector('.borrower-name')?.focus();
+  }
+
+  function removeNewCaseBorrower(btn) {
+    const card = btn?.closest?.('.borrower-card');
+    if (!card) return;
+    const cards = document.querySelectorAll('#newCaseBorrowers .borrower-card');
+    if (cards.length < 2) return;
+    card.remove();
+    refreshBorrowerTitles();
+  }
+
   function newCaseSelectEmploymentProfile(btn) {
     const group = btn.closest('.employment-capsule-group');
     if (!group) return;
     group.querySelectorAll('.employment-capsule').forEach((b) => b.classList.remove('selected'));
     btn.classList.add('selected');
-    const otherField = document.getElementById('employmentOtherField');
-    const otherInput = document.getElementById('employmentOtherInput');
+    const card = btn.closest('.borrower-card');
+    const otherField = card?.querySelector('.employment-other-field');
+    const otherInput = card?.querySelector('.employment-other-input');
     const isOther = btn.dataset.value === 'other';
     if (otherField) otherField.hidden = !isOther;
     if (!isOther && otherInput) otherInput.value = '';
