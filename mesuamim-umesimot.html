@@ -110,13 +110,107 @@
       margin-bottom: 8px;
     }
     .hero-back-link:hover { opacity: 0.85; }
-    .hero-main-row {
+    .hero-body {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 28px;
+    }
+    .hero-copy { min-width: 0; flex: 1 1 auto; }
+    .hero-main-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
       gap: 20px;
       margin-bottom: 8px;
     }
+    .hero-stage-progress {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 0 0 auto;
+      width: 260px;
+    }
+    .hero-stage {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: default;
+    }
+    .hero-stage-label {
+      flex: 0 0 52px;
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.88);
+    }
+    .hero-stage-track {
+      display: flex;
+      direction: rtl;
+      flex: 1 1 auto;
+      height: 7px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.18);
+      overflow: hidden;
+    }
+    .hero-stage-seg {
+      display: block;
+      height: 100%;
+      min-width: 3px;
+    }
+    .hero-stage-seg.is-pending { background: var(--orange); }
+    .hero-stage-seg.is-returned,
+    .hero-stage-seg.is-invalid { background: var(--red); }
+    .hero-stage-seg.is-done,
+    .hero-stage-seg.is-valid { background: var(--green); }
+    .hero-stage-seg.is-notrelevant { background: rgba(255, 255, 255, 0.45); }
+    .hero-stage-seg.is-notuploaded { background: #fff; }
+    .hero-stage-tip {
+      position: fixed;
+      z-index: 1000;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 168px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #1F2937;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+      pointer-events: none;
+    }
+    .hero-stage-tip.is-visible { display: flex; }
+    .hero-stage-tip-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .hero-stage-tip-row span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hero-stage-tip-row b {
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .hero-stage-tip-row i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+    }
+    .hero-stage-tip-row i.is-pending { background: var(--orange); }
+    .hero-stage-tip-row i.is-returned,
+    .hero-stage-tip-row i.is-invalid { background: var(--red); }
+    .hero-stage-tip-row i.is-done,
+    .hero-stage-tip-row i.is-valid { background: var(--green); }
+    .hero-stage-tip-row i.is-notrelevant { background: rgba(255, 255, 255, 0.45); }
+    .hero-stage-tip-row i.is-notuploaded { background: #fff; }
     .hero-title-wrap {
       display: flex;
       align-items: center;
@@ -3038,9 +3132,11 @@
       display: flex;
       align-items: center;
       justify-content: flex-start;
-      padding-inline: 12px 28px;
+      padding-inline: 26px 16px;
       text-align: right;
-      font-size: 18px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
       white-space: nowrap;
     }
     @media (min-width: 1920px) {
@@ -4209,8 +4305,8 @@
       .rp-legend-final { margin-inline-start: 0; padding-inline-start: 0; border-inline-start: none; padding-top: 10px; border-top: 1px solid var(--border); width: 100%; }
     }
     .pcr-source-panel {
-      flex: 0 0 300px;
-      width: 300px;
+      flex: 0 0 400px;
+      width: 400px;
       min-height: 0;
       display: flex;
       flex-direction: column;
@@ -4276,6 +4372,31 @@
       color: var(--text-muted);
       line-height: 1.45;
     }
+    .pcr-source-preview-img {
+      display: none;
+      width: 100%;
+      height: auto;
+    }
+    .pcr-source-preview.has-doc {
+      margin: 0;
+      padding: 0;
+      border: none;
+      border-radius: 0;
+      background: #fff;
+      justify-content: flex-start;
+      gap: 0;
+      overflow: auto;
+    }
+    .pcr-source-preview.has-doc .pcr-source-preview-name {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      padding: 8px 12px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+    }
+    .pcr-source-preview.has-doc .pcr-source-preview-note { display: none; }
+    .pcr-source-preview.has-doc .pcr-source-preview-img { display: block; }
     .pcr-source-list {
       flex: 0 0 auto;
       list-style: none;
@@ -4328,7 +4449,7 @@
       .pcr-finance-value { font-size: 14px; }
       .pcr-work-nav { flex-basis: 260px; width: 260px; }
       #createPrecheckReportModal .new-case-modal-header { grid-template-columns: 260px minmax(0, 1fr); }
-      .pcr-source-panel { flex-basis: 240px; width: 240px; }
+      .pcr-source-panel { flex-basis: 320px; width: 320px; }
     }
     .create-precheck-report-body {
       flex: 1;
@@ -7405,6 +7526,8 @@
   data-collateral-type="משכנתא"
   data-property-location="">
   <a href="dashboard.html" class="hero-back-link">→ חזרה לרשימת התיקים</a>
+  <div class="hero-body">
+  <div class="hero-copy">
   <div class="hero-main-row">
     <div class="hero-title-wrap">
       <div class="hero-track" id="heroCaseTitle">תיק #12345 — ישראל ישראל | 437829343</div>
@@ -7419,26 +7542,6 @@
         </div>
       </div>
     </div>
-    <div class="hero-flow-actions">
-      <button type="button" class="hero-flow-btn is-done" id="heroFlowQuestionnaireBtn" aria-label="שאלון לביצוע — הושלם" onclick="openExecutionQuestionnaireFromHero()">
-        <span class="hero-flow-mark" aria-hidden="true">
-          <svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-        <span class="hero-flow-copy">
-          <span class="hero-flow-title">שאלון לביצוע</span>
-          <span class="hero-flow-note">הושלם</span>
-        </span>
-      </button>
-      <button type="button" class="hero-flow-btn is-done" id="heroFlowPrecheckBtn" aria-label="שאלון בדיקת קדם — הושלם" onclick="openPrecheckQuestionnaireFromHero()">
-        <span class="hero-flow-mark" aria-hidden="true">
-          <svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-        <span class="hero-flow-copy">
-          <span class="hero-flow-title">שאלון בדיקת קדם</span>
-          <span class="hero-flow-note">הושלם</span>
-        </span>
-      </button>
-    </div>
   </div>
   <div class="hero-kpi-line" id="heroCaseKpiLine">
     <span id="heroCaseDealType">רכישת דירה יד שניה</span>
@@ -7447,6 +7550,18 @@
     <span><b>נוצר:</b> 05/06/2026</span>
     <span><b>עודכן:</b> 07/07/2026</span>
     <span><b>סוג בטוחה:</b> <span id="heroCaseCollateralType">משכנתא</span></span>
+  </div>
+  </div>
+  <div class="hero-stage-progress" id="heroDocStatus" aria-label="סטטוס מסמכים">
+    <div class="hero-stage">
+      <span class="hero-stage-label">קדם</span>
+      <div class="hero-stage-track" id="heroPrecheckTrack" role="img" aria-label="קדם"></div>
+    </div>
+    <div class="hero-stage">
+      <span class="hero-stage-label">לביצוע</span>
+      <div class="hero-stage-track" id="heroExecTrack" role="img" aria-label="לביצוע"></div>
+    </div>
+  </div>
   </div>
 </div>
 
@@ -9402,6 +9517,7 @@
               <div class="pcr-source-preview">
                 <p class="pcr-source-preview-name">לא נבחר מסמך</p>
                 <p class="pcr-source-preview-note">בחירת נתון או ממצא בקנבס תפתח כאן את המסמך הרלוונטי.</p>
+                <img class="pcr-source-preview-img" src="assets/payslip-sample.png" alt="תלוש שכר">
               </div>
               <ul class="pcr-source-list">
                 <li><button type="button" class="pcr-source-item" data-source-name="תלושי שכר 3 חודשים אחרונים" onclick="selectPrecheckSource(event)">תלושי שכר 3 חודשים אחרונים</button></li>
@@ -9661,6 +9777,7 @@
               <div class="pcr-source-preview">
                 <p class="pcr-source-preview-name">לא נבחר מסמך</p>
                 <p class="pcr-source-preview-note">בחירת נתון או ממצא בקנבס תפתח כאן את המסמך הרלוונטי.</p>
+                <img class="pcr-source-preview-img" src="assets/payslip-sample.png" alt="תלוש שכר">
               </div>
               <ul class="pcr-source-list">
                 <li><button type="button" class="pcr-source-item" data-source-name="דוח שנתי" onclick="selectPrecheckSource(event)">דוח שנתי</button></li>
@@ -10358,6 +10475,7 @@
     row.appendChild(uploadBtn);
     delete docHqStatusStore[docId];
     try { persistHqStatuses(); } catch (_) {}
+    syncHeroStageProgress();
   }
 
   function setDocRowUploaded(docId) {
@@ -10397,6 +10515,7 @@
       markPrecheckDocsChanged(row);
       syncPrecheckFooterMode();
     }
+    syncHeroStageProgress();
   }
 
   function attachFileToCatalog(docId, file) {
@@ -11532,28 +11651,11 @@
     if (count) count.hidden = !open && !review;
   }
 
-  function showIncomeVerifySource(key, monthId) {
+  function showIncomeVerifySource(key) {
     const pane = document.querySelector('.pcr-borrower-pane[data-borrower="employee"]');
     if (!pane) return;
-    const row = ivRows().find((item) => item.id === monthId) || ivRows()[0];
-    const sources = {
-      slip: ['תלושי שכר 3 חודשים אחרונים', `תלוש ${row.label} — נטו ${ivMoney(row.net)}.`],
-      bank: ['אישור יתרות בנקאי', row.deposit == null ? 'לא נמצאה הפקדה תואמת בחלון האוטומטי.' : `הפקדה ${ivMoney(row.deposit)} בתאריך ${row.date}.`],
-      employer: ['אישור יתרות בנקאי', 'הפקדה של ₪19,260 מהמעסיק בתאריך 02/08/2025. החריגה היא מכללי ההתאמה האוטומטית.'],
-      cash: ['אישור יתרות בנקאי', 'הפקדת מזומן של ₪19,000 בתאריך 27/07/2025. המקור לא מאומת.']
-    };
-    const [name, note] = sources[key] || sources.bank;
-    pane.classList.remove('is-source-collapsed');
-    const toggle = pane.querySelector('.pcr-source-toggle');
-    const reopen = pane.querySelector('.pcr-source-reopen');
-    if (toggle) toggle.setAttribute('aria-expanded', 'true');
-    if (reopen) reopen.setAttribute('aria-expanded', 'false');
-    const item = [...pane.querySelectorAll('.pcr-source-item')].find((el) => el.dataset.sourceName === name);
-    pane.querySelectorAll('.pcr-source-item').forEach((el) => el.classList.toggle('is-active', el === item));
-    const nameEl = pane.querySelector('.pcr-source-preview-name');
-    const noteEl = pane.querySelector('.pcr-source-preview-note');
-    if (nameEl) nameEl.textContent = name;
-    if (noteEl) noteEl.textContent = note;
+    const name = key === 'slip' ? 'תלושי שכר 3 חודשים אחרונים' : 'אישור יתרות בנקאי';
+    setPrecheckSourceDocument(pane, name);
   }
 
   function setIncomeVerifyHint(text) {
@@ -11806,24 +11908,8 @@
     const pane = document.querySelector('.pcr-borrower-pane[data-borrower="employee"]');
     const month = IA_MONTHS.find((item) => item.id === monthId);
     if (!pane || !month) return;
-    const net = iaNet(month);
-    const slip = month.bonus
-      ? `תלוש ${month.label} — נטו ${iaMoney(net)}, מתוכו בונוס ${iaMoney(month.bonus)}.`
-      : `תלוש ${month.label} — נטו ${iaMoney(net)}. בסיס ${iaMoney(month.base)}, שעות נוספות ${iaMoney(month.ot)}, עמלות ${iaMoney(month.comm)}, החזרים ${iaMoney(month.exp)}.`;
-    const bank = month.deposit == null
-      ? `תלוש ${month.label} — לא נמצאה הפקדה תואמת בחלון האוטומטי.`
-      : `הפקדה ${iaMoney(month.deposit)} מול תלוש ${month.label}.`;
     const name = key === 'bank' ? 'אישור יתרות בנקאי' : 'תלושי שכר 3 חודשים אחרונים';
-    const note = key === 'bank' ? bank : slip;
-    pane.classList.remove('is-source-collapsed');
-    const toggle = pane.querySelector('.pcr-source-toggle');
-    if (toggle) toggle.setAttribute('aria-expanded', 'true');
-    const item = [...pane.querySelectorAll('.pcr-source-item')].find((el) => el.dataset.sourceName === name);
-    pane.querySelectorAll('.pcr-source-item').forEach((el) => el.classList.toggle('is-active', el === item));
-    const nameEl = pane.querySelector('.pcr-source-preview-name');
-    const noteEl = pane.querySelector('.pcr-source-preview-note');
-    if (nameEl) nameEl.textContent = name;
-    if (noteEl) noteEl.textContent = note;
+    setPrecheckSourceDocument(pane, name);
   }
 
   function selectIncomeAnalysisMonth(monthId, source) {
@@ -12041,8 +12127,6 @@
     const root = document.querySelector('[data-rp-root="employee"]');
     if (!root) return;
     const fig = lbFigures();
-    const line = (label, amount, result) =>
-      '<div class="rp-line' + (result ? ' is-result' : '') + '"><span>' + label + '</span><span>' + lbMoney(amount) + '</span></div>';
     const shares = [
       { cls: 'is-liab', label: 'התחייבויות קיימות', amount: fig.includedSum },
       { cls: 'is-mort', label: 'החזר משכנתא', amount: LB_MORTGAGE },
@@ -12070,13 +12154,6 @@
       '<div class="rp-split" role="img" aria-label="חלוקת ההכנסה המוכרת: ' + splitLabel + '">' +
       '<div class="rp-split-bar">' + splitBar + '</div>' +
       '<div class="rp-legend">' + legend + '</div>' +
-      '</div>' +
-      '<div class="rp-eq">' +
-      line('הכנסה מוכרת', LB_INCOME, false) +
-      line('בניכוי התחייבויות', fig.includedSum, false) +
-      line('הכנסה פנויה לפני המשכנתא', fig.disposable, true) +
-      line('החזר משכנתא מבוקש', LB_MORTGAGE, false) +
-      line('הכנסה פנויה לאחר המשכנתא', fig.after, true) +
       '</div>' +
       '</section>' +
       '<section class="iv-card rp-findings is-collapsed">' +
@@ -12145,19 +12222,7 @@
   function showLiabilitySource(item) {
     const pane = document.querySelector('.pcr-borrower-pane[data-borrower="employee"]');
     if (!pane || !item) return;
-    const found = item.charges.filter((charge) => charge.flag !== 'missing');
-    const note = item.payee + ' — ' + found.length + ' חיובים בדפי החשבון. ' +
-      found.map((charge) => charge.date + ' ' + lbMoney(charge.amount)).join(' · ');
-    pane.classList.remove('is-source-collapsed');
-    const toggle = pane.querySelector('.pcr-source-toggle');
-    if (toggle) toggle.setAttribute('aria-expanded', 'true');
-    const name = 'אישור יתרות בנקאי';
-    const match = [...pane.querySelectorAll('.pcr-source-item')].find((el) => el.dataset.sourceName === name);
-    pane.querySelectorAll('.pcr-source-item').forEach((el) => el.classList.toggle('is-active', el === match));
-    const nameEl = pane.querySelector('.pcr-source-preview-name');
-    const noteEl = pane.querySelector('.pcr-source-preview-note');
-    if (nameEl) nameEl.textContent = name;
-    if (noteEl) noteEl.textContent = note;
+    setPrecheckSourceDocument(pane, 'אישור יתרות בנקאי');
   }
 
   function selectLiability(id) {
@@ -12302,17 +12367,31 @@
     if (reopen) reopen.setAttribute('aria-expanded', collapsed ? 'true' : 'false');
   }
 
+  function setPrecheckSourceDocument(pane, name) {
+    if (!pane) return;
+    pane.classList.remove('is-source-collapsed');
+    const toggle = pane.querySelector('.pcr-source-toggle');
+    const reopen = pane.querySelector('.pcr-source-reopen');
+    if (toggle) toggle.setAttribute('aria-expanded', 'true');
+    if (reopen) reopen.setAttribute('aria-expanded', 'false');
+    const match = [...pane.querySelectorAll('.pcr-source-item')].find((el) => el.dataset.sourceName === name);
+    pane.querySelectorAll('.pcr-source-item').forEach((el) => el.classList.toggle('is-active', el === match));
+    const preview = pane.querySelector('.pcr-source-preview');
+    const nameEl = pane.querySelector('.pcr-source-preview-name');
+    const noteEl = pane.querySelector('.pcr-source-preview-note');
+    const img = pane.querySelector('.pcr-source-preview-img');
+    if (preview) preview.classList.add('has-doc');
+    if (nameEl) nameEl.textContent = name || 'תלוש שכר';
+    if (noteEl) noteEl.hidden = true;
+    if (img) img.alt = name || 'תלוש שכר';
+    if (preview) preview.scrollTop = 0;
+  }
+
   function selectPrecheckSource(event) {
     const item = event.currentTarget;
-    const panel = item.closest('.pcr-source-panel');
-    if (!panel) return;
-    panel.querySelectorAll('.pcr-source-item').forEach((el) => {
-      el.classList.toggle('is-active', el === item);
-    });
-    const name = panel.querySelector('.pcr-source-preview-name');
-    const note = panel.querySelector('.pcr-source-preview-note');
-    if (name) name.textContent = item.dataset.sourceName || '';
-    if (note) note.textContent = 'תצוגת המסמך תיפתח כאן.';
+    const pane = item.closest('.pcr-borrower-pane');
+    if (!pane) return;
+    setPrecheckSourceDocument(pane, item.dataset.sourceName || '');
   }
 
   function setPrecheckBorrowerTabsVisible(visible) {
@@ -12606,7 +12685,110 @@
     const precheckEl = document.getElementById('docsTabPrecheckCount');
     if (execEl) execEl.textContent = `(${execCount})`;
     if (precheckEl) precheckEl.textContent = `(${precheckCount})`;
+    syncHeroStageProgress();
   }
+
+  const HERO_DOC_STATUSES = {
+    banker: [
+      { key: 'pending', label: 'ממתין לבדיקה' },
+      { key: 'returned', label: 'חזר לטיפול' },
+      { key: 'done', label: 'טופל' },
+      { key: 'notrelevant', label: 'לא רלוונטי' },
+      { key: 'notuploaded', label: 'עדיין לא הועלה' }
+    ],
+    hq: [
+      { key: 'pending', label: 'ממתין לבדיקה' },
+      { key: 'valid', label: 'תקין' },
+      { key: 'invalid', label: 'לא תקין' },
+      { key: 'notuploaded', label: 'עדיין לא הועלה' }
+    ]
+  };
+
+  function heroStageStatuses(listId) {
+    const hq = isHqLikePersona();
+    const counts = {};
+    document.querySelectorAll(`#${listId} .inbox-row`).forEach((row) => {
+      let key = 'pending';
+      if (isMissingDocRow(row)) key = 'notuploaded';
+      else if (hq) key = docHqStatusStore[row.dataset.doc] || 'pending';
+      else key = row.querySelector('select.status-select')?.value || 'pending';
+      counts[key] = (counts[key] || 0) + 1;
+    });
+    return counts;
+  }
+
+  function heroStatusOrder() {
+    const order = isHqLikePersona() ? HERO_DOC_STATUSES.hq : HERO_DOC_STATUSES.banker;
+    const tail = new Set(['notrelevant', 'notuploaded']);
+    return order.filter((item) => !tail.has(item.key)).concat(order.filter((item) => tail.has(item.key)));
+  }
+
+  function paintHeroStage(trackId, counts, order) {
+    const track = document.getElementById(trackId);
+    if (!track) return;
+    const parts = order
+      .map((item) => ({ ...item, count: counts[item.key] || 0 }))
+      .filter((item) => item.count > 0);
+    track.innerHTML = parts.map((item) => (
+      `<span class="hero-stage-seg is-${item.key}" style="flex:${item.count} 0 0"></span>`
+    )).join('');
+    const label = trackId === 'heroPrecheckTrack' ? 'קדם' : 'לביצוע';
+    track.setAttribute('aria-label', parts.length
+      ? `${label}: ` + parts.map((item) => `${item.label} ${item.count}`).join(', ')
+      : `${label}: אין מסמכים`);
+    track.dataset.tip = parts.map((item) => (
+      `<span class="hero-stage-tip-row"><span><i class="is-${item.key}" aria-hidden="true"></i>${item.label}</span><b>${item.count}</b></span>`
+    )).join('');
+  }
+
+  function syncHeroStageProgress() {
+    const order = heroStatusOrder();
+    paintHeroStage('heroPrecheckTrack', heroStageStatuses('docsListPrecheck'), order);
+    paintHeroStage('heroExecTrack', heroStageStatuses('docsListExecution'), order);
+  }
+
+  function heroStageTipEl() {
+    let tip = document.getElementById('heroStageTip');
+    if (!tip) {
+      tip = document.createElement('div');
+      tip.id = 'heroStageTip';
+      tip.className = 'hero-stage-tip';
+      tip.setAttribute('role', 'tooltip');
+      document.body.appendChild(tip);
+    }
+    return tip;
+  }
+
+  function showHeroStageTip(stage) {
+    const track = stage.querySelector('.hero-stage-track');
+    const html = track?.dataset?.tip;
+    if (!html) return;
+    const tip = heroStageTipEl();
+    tip.innerHTML = html;
+    tip.classList.add('is-visible');
+    const rect = stage.getBoundingClientRect();
+    const tipRect = tip.getBoundingClientRect();
+    const left = Math.min(Math.max(8, rect.left + rect.width / 2 - tipRect.width / 2), window.innerWidth - tipRect.width - 8);
+    tip.style.left = `${Math.round(left)}px`;
+    tip.style.top = `${Math.round(rect.bottom + 8)}px`;
+  }
+
+  function hideHeroStageTip() {
+    document.getElementById('heroStageTip')?.classList.remove('is-visible');
+  }
+
+  document.getElementById('heroDocStatus')?.addEventListener('mouseover', (event) => {
+    const stage = event.target.closest?.('.hero-stage');
+    if (!stage) return;
+    showHeroStageTip(stage);
+  });
+  document.getElementById('heroDocStatus')?.addEventListener('mouseout', (event) => {
+    const stage = event.target.closest?.('.hero-stage');
+    if (!stage) return;
+    const next = event.relatedTarget;
+    if (next && stage.contains(next)) return;
+    hideHeroStageTip();
+  });
 
   function switchDocsSidebarTab(tab) {
     const next = tab === 'precheck' ? 'precheck' : 'execution';
@@ -13992,6 +14174,7 @@
     }
     markPrecheckDocsChanged(row);
     syncPrecheckFooterMode();
+    syncHeroStageProgress();
   }
 
   function filterDocuments() {
@@ -14752,6 +14935,7 @@
     renderAllRowHqStatuses();
     closePreviewHqStatusMenu();
     filterDocuments();
+    syncHeroStageProgress();
   }
 
   if (!window.__CASE_PAGE_EMPTY__) {
