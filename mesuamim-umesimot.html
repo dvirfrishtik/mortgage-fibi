@@ -3026,7 +3026,7 @@
     }
     #createPrecheckReportModal .new-case-modal-header {
       display: grid;
-      grid-template-columns: 256px minmax(0, 1fr);
+      grid-template-columns: 300px minmax(0, 1fr);
       align-items: stretch;
       gap: 0;
       padding: 0 0 0 72px;
@@ -3195,14 +3195,14 @@
       flex-direction: row;
     }
     .pcr-work-nav {
-      flex: 0 0 256px;
-      width: 256px;
+      flex: 0 0 300px;
+      width: 300px;
       min-height: 0;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      padding: 10px 8px 12px;
+      gap: 6px;
+      padding: 12px 10px 14px;
       border-top: 1px solid rgba(255, 255, 255, 0.16);
       background: var(--navy);
     }
@@ -3212,13 +3212,13 @@
       justify-content: space-between;
       gap: 8px;
       width: auto;
-      padding: 13px 14px;
+      padding: 16px 16px;
       border: none;
       border-radius: 10px;
       background: transparent;
       color: rgba(255, 255, 255, 0.78);
       font-family: inherit;
-      font-size: 13px;
+      font-size: 15px;
       font-weight: 600;
       line-height: 1.35;
       text-align: start;
@@ -3516,6 +3516,21 @@
     }
     .iv-action:hover,
     .iv-btn:hover { background: var(--navy-50); }
+    .iv-icon-btn {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .iv-icon-btn:hover { background: var(--navy-50); }
+    .iv-icon-btn svg { width: 14px; height: 14px; display: block; }
     .iv-btn-primary {
       border-color: var(--navy);
       background: var(--navy);
@@ -3654,7 +3669,7 @@
     .ia-metrics { grid-template-columns: repeat(5, minmax(0, 1fr)); }
     .ia-stage {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 280px;
+      grid-template-columns: minmax(0, 1fr);
       gap: 14px;
       margin-top: 14px;
       align-items: stretch;
@@ -4046,70 +4061,133 @@
       margin: 0;
     }
     .rp-line {
-      display: grid;
-      grid-template-columns: 210px minmax(0, 1fr) 110px;
+      display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 4px 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .rp-line.is-result { margin-top: 2px; padding-top: 8px; border-top: 1px solid var(--border); }
+    .rp-line span:last-child { font-variant-numeric: tabular-nums; }
+    .rp-split { margin-top: 12px; }
+    .rp-split-bar {
+      display: flex;
+      width: 100%;
+      height: 36px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #E6E9F2;
+    }
+    .rp-split-seg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      overflow: hidden;
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .rp-split-seg.is-liab { background: var(--orange); color: #fff; }
+    .rp-split-seg.is-mort { background: var(--yellow-dark); color: var(--navy); }
+    .rp-split-seg.is-free { background: #E6E9F2; color: var(--navy); }
+    .rp-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      gap: 14px 22px;
+      margin-top: 12px;
+    }
+    .rp-legend-item,
+    .rp-legend-final {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      min-width: 0;
+    }
+    .rp-legend-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .rp-legend-item i {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      flex: 0 0 auto;
+    }
+    .rp-legend-item i.is-liab { background: var(--orange); }
+    .rp-legend-item i.is-mort { background: var(--yellow-dark); }
+    .rp-legend-item i.is-free { background: #E6E9F2; box-shadow: inset 0 0 0 1px var(--border); }
+    .rp-legend-item b,
+    .rp-legend-final b {
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      color: var(--navy);
+    }
+    .rp-legend-item b { font-size: 18px; font-weight: 700; }
+    .rp-legend-amt {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-body);
+      font-variant-numeric: tabular-nums;
+    }
+    .rp-legend-final {
+      margin-inline-start: auto;
+      padding-inline-start: 18px;
+      border-inline-start: 1px solid var(--border);
+      justify-content: center;
+    }
+    .rp-legend-final b { font-size: 22px; font-weight: 700; }
+    .rp-eq { margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--border); }
+    .rp-findings-head {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--navy);
+      padding: 12px 14px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: right;
     }
-    .rp-line.is-result { padding-top: 6px; border-top: 1px solid var(--border); }
-    .rp-line span:last-child { font-variant-numeric: tabular-nums; text-align: end; }
-    .rp-track { display: block; height: 10px; border-radius: 99px; background: #E6E9F2; }
-    .rp-bar { display: block; height: 10px; border-radius: 99px; background: var(--navy); }
-    .rp-bar.is-liab { background: var(--orange); }
-    .rp-bar.is-mort { background: var(--yellow-dark); }
-    .rp-bar.is-free { background: var(--green); }
-    .rp-gauge { position: relative; margin-top: 28px; padding-bottom: 22px; }
-    .rp-gauge-track {
-      position: relative;
-      height: 12px;
-      border-radius: 99px;
-      background: #EEF1F7;
-    }
-    .rp-gauge-zone {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      background: rgba(230, 126, 34, 0.16);
-    }
-    .rp-gauge-fill {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      right: 0;
-      border-radius: inherit;
-    }
-    .rp-gauge-fill.is-ok { background: var(--green); }
-    .rp-gauge-fill.is-watch { background: var(--orange); }
-    .rp-gauge-fill.is-hot { background: var(--red); }
-    .rp-gauge-mark {
-      position: absolute;
-      top: -4px;
-      width: 1px;
-      height: 20px;
+    .rp-findings-head:hover { background: #F7F8FA; }
+    .rp-findings-title { font-size: 15px; font-weight: 700; color: var(--navy); }
+    .rp-findings-meta { display: inline-flex; align-items: center; gap: 8px; }
+    .rp-findings-count {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
       background: var(--navy);
-    }
-    .rp-gauge-mark b {
-      position: absolute;
-      top: 22px;
-      right: 0;
-      transform: translateX(50%);
-      font-size: 11px;
+      color: #fff;
+      font-size: 12px;
       font-weight: 700;
-      color: var(--navy);
-      white-space: nowrap;
+      line-height: 22px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
     }
-    .rp-gauge-now {
-      position: absolute;
-      top: -24px;
-      transform: translateX(50%);
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--navy);
-      white-space: nowrap;
+    .rp-findings-chevron {
+      width: 11px;
+      height: 7px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%231B2A6B' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      transition: transform 0.2s;
     }
+    .rp-findings.is-collapsed .rp-findings-chevron { transform: rotate(180deg); }
+    .rp-findings.is-collapsed .rp-impact { display: none; }
+    .rp-findings:not(.is-collapsed) .rp-findings-head { border-bottom: 1px solid var(--border-light); }
     .rp-impact { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px 14px; }
     .rp-scenario {
       display: flex;
@@ -4127,8 +4205,8 @@
     }
     @media (max-width: 1100px) {
       .lb-metrics, .lb-facts, .lb-tx { grid-template-columns: 1fr 1fr; }
-      .rp-line { grid-template-columns: 1fr auto; }
-      .rp-track { display: none; }
+      .rp-legend { flex-direction: column; align-items: flex-start; }
+      .rp-legend-final { margin-inline-start: 0; padding-inline-start: 0; border-inline-start: none; padding-top: 10px; border-top: 1px solid var(--border); width: 100%; }
     }
     .pcr-source-panel {
       flex: 0 0 300px;
@@ -4248,8 +4326,8 @@
     @media (max-width: 1180px) {
       .pcr-topbar { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .pcr-finance-value { font-size: 14px; }
-      .pcr-work-nav { flex-basis: 220px; width: 220px; }
-      #createPrecheckReportModal .new-case-modal-header { grid-template-columns: 220px minmax(0, 1fr); }
+      .pcr-work-nav { flex-basis: 260px; width: 260px; }
+      #createPrecheckReportModal .new-case-modal-header { grid-template-columns: 260px minmax(0, 1fr); }
       .pcr-source-panel { flex-basis: 240px; width: 240px; }
     }
     .create-precheck-report-body {
@@ -9080,7 +9158,7 @@
         <div class="pcr-borrower-pane is-active is-source-collapsed" data-borrower="employee">
           <div class="pcr-work-body">
             <nav class="pcr-work-nav" aria-label="נושאי הבדיקה">
-              <button type="button" class="pcr-work-nav-item" data-workspace="income-verify" onclick="selectPrecheckWorkspace('income-verify', this)">
+              <button type="button" class="pcr-work-nav-item is-active" data-workspace="income-verify" aria-current="page" onclick="selectPrecheckWorkspace('income-verify', this)">
                 <span class="pcr-work-nav-label">אימות הכנסות</span>
                 <span class="pcr-work-nav-meta"><span class="pcr-work-nav-dot is-block" title="חוסם"></span><span class="pcr-work-nav-count">1</span></span>
               </button>
@@ -9099,10 +9177,6 @@
               <button type="button" class="pcr-work-nav-item" data-workspace="documents" onclick="selectPrecheckWorkspace('documents', this)">
                 <span class="pcr-work-nav-label">מסמכים ומקורות</span>
                 <span class="pcr-work-nav-meta"><span class="pcr-work-nav-dot is-review" title="דורש בירור"></span><span class="pcr-work-nav-count">1</span></span>
-              </button>
-              <button type="button" class="pcr-work-nav-item is-active" data-workspace="summary" aria-current="page" onclick="selectPrecheckWorkspace('summary', this)">
-                <span class="pcr-work-nav-label">סיכום בדיקת קדם</span>
-                <span class="pcr-work-nav-meta"><span class="pcr-work-nav-dot is-block" title="חוסם"></span><span class="pcr-work-nav-count">2</span></span>
               </button>
             </nav>
             <div class="pcr-work-main">
@@ -9146,7 +9220,7 @@
               </header>
               <div class="pcr-work-stage">
             <div class="pcr-work-canvas">
-              <div class="pcr-work-view is-active" data-workspace="summary">
+              <div class="pcr-work-view" data-workspace="summary" hidden>
         <div class="pcr-overview-scroll">
           <section class="pcr-verdict pcr-block" aria-label="מסקנה ראשית">
             <div class="pcr-verdict-header">
@@ -9293,7 +9367,7 @@
           </div>
         </div>
               </div>
-              <div class="pcr-work-view" data-workspace="income-verify" hidden>
+              <div class="pcr-work-view is-active" data-workspace="income-verify">
                 <div class="iv-scroll">
                   <div data-iv-root="employee"></div>
                 </div>
@@ -9344,7 +9418,7 @@
         <div class="pcr-borrower-pane is-source-collapsed" data-borrower="self" hidden>
           <div class="pcr-work-body">
             <nav class="pcr-work-nav" aria-label="נושאי הבדיקה">
-              <button type="button" class="pcr-work-nav-item" data-workspace="income-verify" onclick="selectPrecheckWorkspace('income-verify', this)">
+              <button type="button" class="pcr-work-nav-item is-active" data-workspace="income-verify" aria-current="page" onclick="selectPrecheckWorkspace('income-verify', this)">
                 <span class="pcr-work-nav-label">אימות הכנסות</span>
                 <span class="pcr-work-nav-meta"><span class="pcr-work-nav-dot is-block" title="חוסם"></span><span class="pcr-work-nav-count">1</span></span>
               </button>
@@ -9363,10 +9437,6 @@
               <button type="button" class="pcr-work-nav-item" data-workspace="documents" onclick="selectPrecheckWorkspace('documents', this)">
                 <span class="pcr-work-nav-label">מסמכים ומקורות</span>
                 <span class="pcr-work-nav-meta"><span class="pcr-work-nav-dot is-review" title="דורש בירור"></span><span class="pcr-work-nav-count">3</span></span>
-              </button>
-              <button type="button" class="pcr-work-nav-item is-active" data-workspace="summary" aria-current="page" onclick="selectPrecheckWorkspace('summary', this)">
-                <span class="pcr-work-nav-label">סיכום בדיקת קדם</span>
-                <span class="pcr-work-nav-meta"><span class="pcr-work-nav-dot is-block" title="חוסם"></span><span class="pcr-work-nav-count">2</span></span>
               </button>
             </nav>
             <div class="pcr-work-main">
@@ -9410,7 +9480,7 @@
               </header>
               <div class="pcr-work-stage">
             <div class="pcr-work-canvas">
-              <div class="pcr-work-view is-active" data-workspace="summary">
+              <div class="pcr-work-view" data-workspace="summary" hidden>
         <div class="pcr-overview-scroll">
           <section class="pcr-verdict pcr-block" aria-label="מסקנה ראשית">
             <div class="pcr-verdict-header">
@@ -9552,7 +9622,7 @@
           </div>
         </div>
               </div>
-              <div class="pcr-work-view" data-workspace="income-verify" hidden>
+              <div class="pcr-work-view is-active" data-workspace="income-verify">
                 <div class="pcr-work-empty">
                   <h3 class="pcr-work-empty-title">אימות הכנסות</h3>
                   <p class="pcr-work-empty-text">מסך העבודה לנושא זה ייבנה בשלב הבא.</p>
@@ -11336,9 +11406,13 @@
       const gap = row.status !== 'ok' && row.status !== 'manual';
       const deposit = row.deposit == null ? '<span class="iv-missing">לא נמצאה</span>' : ivMoney(row.deposit);
       const diff = row.diff < 0 ? `עודף ${ivMoney(-row.diff)}` : ivMoney(row.diff);
-      const action = gap
-        ? '<button type="button" class="iv-action" data-iv-action="focus-july">בירור</button>'
-        : `<button type="button" class="iv-action" data-iv-action="source" data-iv-source="bank" data-iv-month="${row.id}">מקור</button>`;
+      const addIcon = '<svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 2.5v9M2.5 7h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+      const editIcon = '<svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M9.1 2.2 11.8 4.9 4.6 12.1 1.9 12.5 2.3 9.8 9.1 2.2Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M8 3.3 10.7 6" stroke="currentColor" stroke-width="1.2"/></svg>';
+      const action = row.deposit == null
+        ? `<button type="button" class="iv-icon-btn" data-iv-action="focus-july" aria-label="הוספה" title="הוספה">${addIcon}</button>`
+        : row.id === '2025-07'
+          ? `<button type="button" class="iv-icon-btn" data-iv-action="focus-july" aria-label="עריכה" title="עריכה">${editIcon}</button>`
+          : `<button type="button" class="iv-icon-btn" data-iv-action="source" data-iv-source="bank" data-iv-month="${row.id}" aria-label="עריכה" title="עריכה">${editIcon}</button>`;
       return `<tr class="iv-row${gap ? ' is-gap' : ''}${selected ? ' is-selected' : ''}" data-iv-month="${row.id}">
         <td>${row.label}</td>
         <td class="iv-num">${ivMoney(row.net)}</td>
@@ -11350,7 +11424,7 @@
         <td>${action}</td>
       </tr>`;
     }).join('');
-    const inquiry = incomeVerify.selected === '2025-07' ? renderIncomeVerifyInquiry(july) : '';
+    const inquiry = '';
     const finding = openFinding ? `<button type="button" class="iv-finding" data-iv-action="focus-july">
         <span class="iv-finding-copy"><strong>07/2025 דורש בירור</strong><span>${july.status === 'held' ? 'הממצא הושאר לבירור. הסכום ללא התאמה נשאר ₪19,260.' : july.status === 'partial' ? `ההתאמה חלקית. נותרו ${ivMoney(july.diff)} ללא כיסוי.` : july.status === 'surplus' ? `שויכו הפקדות מעבר לסכום התלוש, בעודף של ${ivMoney(-july.diff)}.` : 'לא נמצאה הפקדה בחלון ההתאמה האוטומטית. הסכום ללא התאמה הוא ₪19,260.'}</span></span>
         <span class="iv-action">לבירור</span>
@@ -11704,18 +11778,6 @@
           </div>
           ${renderIncomeAnalysisDetail(selected)}
         </section>
-        <aside class="ia-side">
-          <p class="ia-complex"><strong>נדרש חישוב הכנסה מורכב</strong><span>ההכנסה כוללת רכיבים משתנים ובונוס חריג. כללי ההכרה טרם הוגדרו, ולכן אין כאן חישוב מוכר לכל חודש.</span></p>
-          <div class="ia-findings">
-            <h3>ממצאים מרכזיים</h3>
-            <ul>
-              <li><b>שכר בסיס עקבי</b> לאורך השנה: ${iaMoney(16000)}.</li>
-              <li><b>הכנסה משתנה</b> הכוללת עמלות ושעות נוספות.</li>
-              <li><button type="button" class="ia-finding" data-ia-month="2025-12" data-ia-source="slip"><b>בונוס חריג בדצמבר</b><span>${iaMoney(6000)} מתוך נטו של ${iaMoney(25900)}. זה החודש שמעל קו הממוצע.</span></button></li>
-              <li><b>החזרי הוצאות קבועים</b> בסך ${iaMoney(320)} בחודש.</li>
-            </ul>
-          </div>
-        </aside>
       </div>
       <section class="iv-card">
         <div class="iv-card-head"><h3 class="iv-card-title">טבלת ניתוח תלושי השכר</h3></div>
@@ -11979,12 +12041,23 @@
     const root = document.querySelector('[data-rp-root="employee"]');
     if (!root) return;
     const fig = lbFigures();
-    const scale = 60;
-    const pos = (value) => (value / scale) * 100;
-    const tone = fig.ratio < 40 ? 'is-ok' : fig.ratio < 50 ? 'is-watch' : 'is-hot';
-    const width = (amount) => Math.max(4, Math.round((amount / LB_INCOME) * 100));
-    const line = (label, amount, barClass, result) =>
-      '<div class="rp-line' + (result ? ' is-result' : '') + '"><span>' + label + '</span><span class="rp-track"><span class="rp-bar ' + barClass + '" style="width:' + width(Math.abs(amount)) + '%"></span></span><span>' + lbMoney(amount) + '</span></div>';
+    const line = (label, amount, result) =>
+      '<div class="rp-line' + (result ? ' is-result' : '') + '"><span>' + label + '</span><span>' + lbMoney(amount) + '</span></div>';
+    const shares = [
+      { cls: 'is-liab', label: 'התחייבויות קיימות', amount: fig.includedSum },
+      { cls: 'is-mort', label: 'החזר משכנתא', amount: LB_MORTGAGE },
+      { cls: 'is-free', label: 'הכנסה פנויה לאחר המשכנתא', amount: Math.max(0, fig.after) }
+    ];
+    const pctText = (amount) => (LB_INCOME ? (amount / LB_INCOME) * 100 : 0).toFixed(1) + '%';
+    const splitLabel = shares.map((part) => part.label + ' ' + pctText(part.amount)).join(', ');
+    const splitBar = shares.map((part) => {
+      const pct = LB_INCOME ? (part.amount / LB_INCOME) * 100 : 0;
+      return '<span class="rp-split-seg ' + part.cls + '" style="flex:' + part.amount + ' 0 0">' + (pct >= 12 ? pctText(part.amount) : '') + '</span>';
+    }).join('');
+    const legend = shares.map((part) =>
+      '<span class="rp-legend-item"><span class="rp-legend-name"><i class="' + part.cls + '"></i>' + part.label + '</span><b>' + pctText(part.amount) + '</b><span class="rp-legend-amt">' + lbMoney(part.amount) + '</span></span>'
+    ).join('') +
+      '<span class="rp-legend-final"><span class="rp-legend-name">יחס החזר</span><b>' + fig.ratio.toFixed(1) + '%</b><span class="rp-legend-amt">' + lbMoney(LB_MORTGAGE) + ' / ' + lbMoney(fig.disposable) + '</span></span>';
     const scenarios = fig.review.length
       ? fig.review.map((item) => {
           const next = lbRatio(LB_INCOME - (fig.includedSum + item.amount));
@@ -11994,24 +12067,24 @@
     root.innerHTML =
       '<section class="iv-card rp-calc" aria-label="חישוב יכולת החזר">' +
       '<h3 class="iv-card-title">יכולת החזר</h3>' +
-      '<div class="rp-eq">' +
-      line('הכנסה מוכרת', LB_INCOME, '', false) +
-      line('בניכוי התחייבויות', fig.includedSum, 'is-liab', false) +
-      line('הכנסה פנויה לפני המשכנתא', fig.disposable, '', true) +
-      line('החזר משכנתא מבוקש', LB_MORTGAGE, 'is-mort', false) +
-      line('הכנסה פנויה לאחר המשכנתא', fig.after, 'is-free', true) +
+      '<div class="rp-split" role="img" aria-label="חלוקת ההכנסה המוכרת: ' + splitLabel + '">' +
+      '<div class="rp-split-bar">' + splitBar + '</div>' +
+      '<div class="rp-legend">' + legend + '</div>' +
       '</div>' +
-      '<div class="rp-gauge" aria-label="יחס החזר ' + fig.ratio.toFixed(1) + '%">' +
-      '<div class="rp-gauge-track">' +
-      '<span class="rp-gauge-zone" style="right:' + pos(40) + '%;width:' + (pos(50) - pos(40)) + '%"></span>' +
-      '<span class="rp-gauge-fill ' + tone + '" style="width:' + pos(fig.ratio) + '%"></span>' +
-      '<span class="rp-gauge-mark" style="right:' + pos(40) + '%"><b>40%</b></span>' +
-      '<span class="rp-gauge-mark" style="right:' + pos(50) + '%"><b>50%</b></span>' +
-      '<span class="rp-gauge-now" style="right:' + pos(fig.ratio) + '%">' + fig.ratio.toFixed(1) + '%</span>' +
-      '</div></div>' +
-      '<p class="rp-formula">יחס ההחזר מחושב כהחזר המשכנתא חלקי ההכנסה הפנויה לפני המשכנתא: ' + lbMoney(LB_MORTGAGE) + ' / ' + lbMoney(fig.disposable) + '.</p>' +
+      '<div class="rp-eq">' +
+      line('הכנסה מוכרת', LB_INCOME, false) +
+      line('בניכוי התחייבויות', fig.includedSum, false) +
+      line('הכנסה פנויה לפני המשכנתא', fig.disposable, true) +
+      line('החזר משכנתא מבוקש', LB_MORTGAGE, false) +
+      line('הכנסה פנויה לאחר המשכנתא', fig.after, true) +
+      '</div>' +
       '</section>' +
-      '<section class="iv-card"><div class="iv-card-head"><h3 class="iv-card-title">השפעת ממצאים פתוחים</h3></div><div class="rp-impact">' + scenarios + '</div></section>';
+      '<section class="iv-card rp-findings is-collapsed">' +
+      '<button type="button" class="rp-findings-head" data-rp-toggle aria-expanded="false">' +
+      '<span class="rp-findings-title">ממצאים פתוחים</span>' +
+      '<span class="rp-findings-meta"><span class="rp-findings-count">' + fig.review.length + '</span><span class="rp-findings-chevron" aria-hidden="true"></span></span>' +
+      '</button>' +
+      '<div class="rp-impact">' + scenarios + '</div></section>';
   }
 
   function syncLiabilityBook() {
@@ -12136,6 +12209,14 @@
   }
 
   function onRepaymentClick(event) {
+    const toggle = event.target.closest('[data-rp-toggle]');
+    if (toggle) {
+      const card = toggle.closest('.rp-findings');
+      const open = card.classList.toggle('is-open');
+      card.classList.toggle('is-collapsed', !open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      return;
+    }
     const open = event.target.closest('[data-rp-open]');
     if (!open) return;
     const pane = document.querySelector('.pcr-borrower-pane[data-borrower="employee"]');
@@ -12199,7 +12280,7 @@
 
   function resetPrecheckWorkspaces() {
     document.querySelectorAll('#createPrecheckReportOverview .pcr-borrower-pane').forEach((pane) => {
-      selectPrecheckWorkspace('summary', pane);
+      selectPrecheckWorkspace('income-verify', pane);
       pane.classList.add('is-source-collapsed');
       const toggle = pane.querySelector('.pcr-source-toggle');
       const reopen = pane.querySelector('.pcr-source-reopen');
